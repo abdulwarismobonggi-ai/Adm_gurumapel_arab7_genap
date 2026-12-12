@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perangkat Pembelajaran Bahasa Arab VII — MTsN 3 Kabupaten Gorontalo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --primary-light: #d1fae5;
+      --primary-soft: #ecfdf5;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .arabic {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.38rem;
+      line-height: 2;
+      color: #064e3b;
+    }
+    .arabic-inline {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header & Cover */
+    .cover-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1px solid #a7f3d0;
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .logo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .logo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-caption {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+    }
+    .cover-title {
+      margin: 4px 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.01em;
+    }
+    .cover-sub {
+      margin: 4px 0;
+      font-size: 0.96rem;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .qr-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+    .qr-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 5px;
+      max-width: 220px;
+      word-break: break-word;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--primary-soft);
+      border-color: #6ee7b7;
+      color: var(--primary-dark);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
+    }
+    .print-btn {
+      margin-left: auto;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e293b; }
+
+    /* Sections & Cards */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .card h3 {
+      margin: 14px 0 8px 0;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .callout {
+      background: var(--primary-soft);
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .mini-box strong { color: var(--primary-dark); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+    table.std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.std-table th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--primary-dark);
+    }
+    table.std-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    table.std-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+    /* Form controls */
+    input[type="text"], input[type="number"], select, textarea {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #ffffff;
+      color: var(--text);
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.15);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .theme-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px 0;
+    }
+    .theme-filter-btn {
+      border: 1px solid #a7f3d0;
+      background: #ffffff;
+      color: #064e3b;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      .nav-bar, .toolbar button, .no-print, .toast { display: none !important; }
+      .tab-panel { display: block !important; }
+      body { background: #ffffff; }
+      .card, .cover-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- COVER & IDENTITAS -->
+    <header class="cover-card">
+      <div class="logo-row">
+        <!-- Logo Kementerian Agama RI (SVG Vektor Tajam & Bersih) -->
+        <div class="logo-item">
+          <svg width="68" height="68" viewBox="0 0 120 120" aria-label="Logo Kementerian Agama RI">
+            <polygon points="60,6 112,44 92,108 28,108 8,44" fill="#065f46" stroke="#d97706" stroke-width="4" />
+            <polygon points="60,14 103,46 86,100 34,100 17,46" fill="none" stroke="#fef3c7" stroke-width="1.8" />
+            <polygon points="60,22 65,35 79,35 68,43 72,56 60,48 48,56 52,43 41,35 55,35" fill="#fbbf24" />
+            <path d="M35,64 Q60,57 60,72 Q60,57 85,64 L85,84 Q60,77 60,90 Q60,77 35,84 Z" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+            <line x1="60" y1="68" x2="60" y2="90" stroke="#065f46" stroke-width="2" />
+            <rect x="33" y="92" width="54" height="9" rx="3" fill="#fbbf24" />
+            <text x="60" y="99" text-anchor="middle" font-size="6.5" font-weight="800" fill="#064e3b">IKHLAS BERAMAL</text>
+          </svg>
+          <span class="logo-caption">Kementerian Agama RI</span>
+        </div>
+
+        <!-- Logo MTsN 3 Kabupaten Gorontalo -->
+        <div class="logo-item">
+          <svg width="68" height="68" viewBox="0 0 120 120" aria-label="Logo MTsN 3 Kabupaten Gorontalo">
+            <circle cx="60" cy="60" r="53" fill="#065f46" stroke="#d97706" stroke-width="4" />
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#a7f3d0" stroke-width="1.8" />
+            <path d="M60,26 C44,38 38,50 38,66 L82,66 C82,50 76,38 60,26 Z" fill="#ffffff" />
+            <path d="M51,66 L51,51 Q60,44 69,51 L69,66 Z" fill="#065f46" />
+            <rect x="32" y="72" width="56" height="14" rx="4" fill="#fbbf24" />
+            <text x="60" y="82" text-anchor="middle" font-size="8.5" font-weight="800" fill="#064e3b">MTsN 3 GTLO</text>
+          </svg>
+          <span class="logo-caption">MTsN 3 Kab. Gorontalo</span>
+        </div>
+      </div>
+
+      <h1 class="cover-title">DOKUMEN PERANGKAT PEMBELAJARAN BAHASA ARAB</h1>
+      <p class="cover-sub">
+        Fase D / Kelas VII (7A s.d. 7G) • Semester Genap Tahun Pelajaran 2026/2027<br />
+        Tema Terpisah (2 × 9 Pertemuan): <span class="arabic-inline">الْمَرَافِقُ الْمَدْرَسِيَّةُ</span> (Tema 1: Sarana Sekolah) &amp; <span class="arabic-inline">الْأَدَوَاتُ الْمَدْرَسِيَّةُ</span> (Tema 2: Alat Sekolah)
+      </p>
+      <div class="meta-pills">
+        <span class="pill">Satuan Pendidikan: MTsN 3 Kabupaten Gorontalo</span>
+        <span class="pill">Alokasi: 18 Pertemuan Efektif (2 Tema × 9 Pertemuan • 3 × 40 Menit)</span>
+        <span class="pill">Guru Mapel: Abdul Waris Mobonggi, S.Pd.I — NIP. 197609192005011003</span>
+      </div>
+      <div class="qr-box">
+        <canvas id="header-qr-canvas" width="112" height="112" aria-label="QR Code Identitas Perangkat Pembelajaran"></canvas>
+        <span id="header-qr-caption" class="qr-caption">QR Perangkat Arab VII • MTsN 3 Gorontalo</span>
+      </div>
+    </header>
+
+    <!-- NAVIGASI TAB -->
+    <nav class="nav-bar" aria-label="Navigasi Perangkat Pembelajaran">
+      <button type="button" class="tab-btn active" onclick="switchTab('tab-admin', this)">1. Administrasi</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-makro', this)">2. Perencanaan Makro</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-modul', this)">3. Modul Ajar</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-asesmen', this)">4. Asesmen &amp; Bank Soal</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-materi', this)">5. Materi, Audio &amp; LKPD</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-db', this)">6. Absensi, Buku Nilai &amp; DB Siswa</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-ujian', this)">7. Mode Latihan / UH Siswa</button>
+      <button type="button" class="print-btn no-print" onclick="window.print()">Cetak A4</button>
+    </nav>
+
+    <!-- TAB 1: ADMINISTRASI -->
+    <section id="tab-admin" class="tab-panel active">
+      <div class="card">
+        <h2>1.1 Identitas, QR Code &amp; Lembar Pengesahan</h2>
+        <p class="muted">Kolom Kepala Madrasah dan Pengawas Madrasah bersifat opsional serta dapat disesuaikan sewaktu-waktu apabila terjadi pergantian pimpinan/pengawas. Panel input di bawah ini hanya untuk mengisi data di layar (tidak dicetak sebagai kotak form) dan hasil isiannya akan langsung muncul di tabel <strong>Lembar Pengesahan</strong> saat dicetak A4.</p>
+        <div class="grid-2 no-print" style="margin-top:10px;">
+          <div class="mini-box">
+            <strong>Data Kepala Madrasah (Opsional)</strong>
+            <label for="kepala-nama" style="display:block; font-weight:700; font-size:0.82rem; margin-top:8px; margin-bottom:4px;">Nama Kepala Madrasah</label>
+            <input type="text" id="kepala-nama" style="width:100%; margin-bottom:8px;" placeholder="Isi nama Kepala MTsN 3 Kab. Gorontalo (opsional)..." oninput="saveKepalaMadrasah()" />
+            <label for="kepala-nip" style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:4px;">NIP Kepala Madrasah</label>
+            <input type="text" id="kepala-nip" style="width:100%;" placeholder="Isi NIP Kepala Madrasah (opsional)..." oninput="saveKepalaMadrasah()" />
+          </div>
+          <div class="mini-box">
+            <strong>Data Pengawas Madrasah (Opsional)</strong>
+            <label for="pengawas-nama" style="display:block; font-weight:700; font-size:0.82rem; margin-top:8px; margin-bottom:4px;">Nama Pengawas Madrasah</label>
+            <input type="text" id="pengawas-nama" style="width:100%; margin-bottom:8px;" placeholder="Isi nama Pengawas Madrasah (opsional)..." oninput="saveKepalaMadrasah()" />
+            <label for="pengawas-nip" style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:4px;">NIP Pengawas Madrasah</label>
+            <input type="text" id="pengawas-nip" style="width:100%;" placeholder="Isi NIP Pengawas Madrasah (opsional)..." oninput="saveKepalaMadrasah()" />
+          </div>
+        </div>
+
+        <div class="mini-box no-print" style="margin-top:12px;">
+          <strong>QR Code Perangkat Pembelajaran (Langsung Bisa Di-Scan)</strong>
+          <p class="muted" style="margin:4px 0 8px 0;">Arahkan kamera HP atau pemindai QR ke kode di bawah ini, atau sesuaikan link/teks singkat (misalnya tautan berkas/tugas/form) lalu klik <strong>Perbarui QR Code</strong>.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+            <div class="qr-box" style="margin-top:0;">
+              <canvas id="admin-qr-canvas" width="124" height="124" aria-label="QR Code Administrasi Perangkat"></canvas>
+              <span class="qr-caption" id="qr-payload-preview"></span>
+            </div>
+            <div style="flex:1; min-width:240px;">
+              <label for="qr-custom-input" style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:4px;">Tautan / Teks QR Code (Opsional)</label>
+              <input type="text" id="qr-custom-input" style="width:100%; margin-bottom:8px;" placeholder="Contoh: https://s.id/arab7-mtsn3gtlo atau catatan singkat..." />
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-primary" onclick="updateCustomQR()">Perbarui QR Code</button>
+                <button type="button" class="btn" onclick="resetDefaultQR()">Pakai QR Identitas Default</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th>Kepala MTsN 3 Kab. Gorontalo</th>
+                <th>Guru Mata Pelajaran</th>
+                <th>Pengawas Madrasah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div><strong id="ttd-kepala-nama">[Nama Kepala Madrasah — Opsional]</strong></div>
+                  <div id="ttd-kepala-nip" class="muted">NIP. [Opsional]</div>
+                  <div class="muted" style="margin-top:18px;">Tanda Tangan: ....................</div>
+                </td>
+                <td>
+                  <div><strong>Abdul Waris Mobonggi, S.Pd.I</strong></div>
+                  <div class="muted">NIP. 197609192005011003</div>
+                  <div class="muted" style="margin-top:18px;">Tanda Tangan: ....................</div>
+                </td>
+                <td>
+                  <div><strong id="ttd-pengawas-nama">[Nama Pengawas Madrasah — Opsional]</strong></div>
+                  <div id="ttd-pengawas-nip" class="muted">NIP. [Opsional]</div>
+                  <div class="muted" style="margin-top:18px;">Tanda Tangan: ....................</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1.2 Kalender Pendidikan &amp; Analisis Pekan Efektif (Semester Genap TP 2026/2027)</h2>
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th>Bulan (2027)</th>
+                <th>Pekan Efektif</th>
+                <th>Agenda Madrasah &amp; Hari Besar Islam</th>
+                <th>Keterangan KBM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Januari</td><td>3 Pekan</td><td>Awal Semester Genap; Isra Mi'raj Nabi Muhammad ﷺ</td><td>Tema 1 (P1–P3): Mufradat &amp; Istima'</td></tr>
+              <tr><td>Februari</td><td>4 Pekan</td><td>Penguatan 4 Maharah &amp; Literasi–Numerasi</td><td>Tema 1 (P4–P7): Qira'ah &amp; Hiwar</td></tr>
+              <tr><td>Maret</td><td>3 Pekan</td><td>Ramadhan &amp; Nuzulul Qur'an (Cinta Allah &amp; Ilmu)</td><td>Tema 1 (P8–P9: Kitabah &amp; UH 1) + Tema 2 (P10)</td></tr>
+              <tr><td>April</td><td>3 Pekan</td><td>Idul Fitri 1448 H; Silaturahmi &amp; Cinta Sesama</td><td>Tema 2 (P11–P13): Istima', Qira'ah &amp; Numerasi</td></tr>
+              <tr><td>Mei</td><td>3 Pekan</td><td>Penguatan Kitabah, P5RA, &amp; Evaluasi Maharah</td><td>Tema 2 (P14–P16): Hiwar, Kitabah &amp; Koding</td></tr>
+              <tr><td>Juni</td><td>2 Pekan</td><td>UH Tema 2, Asesmen Akhir Genap (UAS), Remedial &amp; Rapor</td><td>Tema 2 (P17: UH 2 &amp; P18: Asesmen Akhir Genap)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERENCANAAN MAKRO -->
+    <section id="tab-makro" class="tab-panel">
+      <div class="card">
+        <h2>2.1 Capaian Pembelajaran (CP), Tujuan Pembelajaran (TP) &amp; Alur Tujuan Pembelajaran (ATP)</h2>
+        <div class="callout">
+          <strong>Capaian Pembelajaran (CP) Fase D — Bahasa Arab (KMA No. 1503 Tahun 2025):</strong><br />
+          Pada akhir Fase D, peserta didik memiliki kemampuan mengeksplorasi informasi yang didengar, dibaca, dan dipirsa, serta berkomunikasi secara lisan maupun tulis sederhana dalam bahasa Arab tentang sarana sekolah (<span class="arabic-inline">الْمَرَافِقُ الْمَدْرَسِيَّةُ</span> — Tema 1) dan peralatan sekolah (<span class="arabic-inline">الْأَدَوَاتُ الْمَدْرَسِيَّةُ</span> — Tema 2) dengan pelafalan berharakat yang tepat dan menginternalisasi nilai kasih sayang (<em>Panca Cinta</em>).
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="mini-box">
+            <strong>Rumusan Tujuan Pembelajaran (TP) Semester Genap:</strong>
+            <ol style="margin:6px 0 0 18px; padding:0; font-size:0.88rem;">
+              <li><strong>TP 7.1 (Istima' &amp; Mufradat):</strong> Mengidentifikasi bunyi huruf (<em>Qaf, Kaf, Sin, Syin</em>) dan makna kosakata sarana sekolah (Tema 1) serta alat sekolah (Tema 2).</li>
+              <li><strong>TP 7.2 (Qira'ah):</strong> Membaca nyaring dan memahami informasi tersurat pada teks pendek berharakat serta menghitung jumlah alat belajar secara sederhana.</li>
+              <li><strong>TP 7.3 (Hiwar):</strong> Melakukan tanya jawab sederhana dan santun tentang keberadaan sarana serta peralatan sekolah di lingkungan madrasah.</li>
+              <li><strong>TP 7.4 (Kitabah):</strong> Menyalin huruf, kata, dan kalimat sederhana berharakat dengan rapi serta menyusun urutan logis merawat buku/perlengkapan belajar.</li>
+            </ol>
+          </div>
+          <div class="mini-box">
+            <strong>Alur Tujuan Pembelajaran (ATP) — 2 Tema × 9 Pertemuan (18 Pertemuan Efektif):</strong>
+            <ol style="margin:6px 0 0 18px; padding:0; font-size:0.88rem;">
+              <li><strong>Tema 1 — Sarana Sekolah (P1–P9):</strong> P1–P2 Mufradat &amp; Istima', P3–P4 Qira'ah &amp; pemaknaan, P5–P6 Hiwar lokasi sarana, P7–P8 Kitabah &amp; penguatan, <strong>P9: UH Tema 1</strong>.</li>
+              <li><strong>Tema 2 — Alat Sekolah (P10–P18):</strong> P10–P11 Mufradat &amp; Istima' alat belajar, P12–P13 Qira'ah &amp; numerasi benda, P14–P15 Hiwar &amp; Koding Unplugged merawat buku, P16 Kitabah &amp; proyek mini P5RA, <strong>P17: UH Tema 2</strong>, <strong>P18: Asesmen Akhir Genap (UAS)</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2.2 Program Tahunan (Prota), Program Semester (Promes) &amp; Matriks Terpisah (2 × 9 Pertemuan)</h2>
+        <div class="callout">
+          <strong>Pembagian Beban Belajar (18 Pertemuan Efektif):</strong> Dipisahkan menjadi <strong>Tema 1: Sarana Sekolah (9 Pertemuan, termasuk UH Tema 1)</strong> dan <strong>Tema 2: Alat Sekolah (9 Pertemuan, termasuk UH Tema 2 &amp; Asesmen Akhir Genap / UAS)</strong>.
+        </div>
+
+        <div class="theme-filter-group no-print" role="group" aria-label="Filter Tampilan Tema Promes">
+          <button type="button" class="theme-filter-btn active" onclick="filterPromesTheme('ALL', this)">Semua (18 Pertemuan • 2 Tema)</button>
+          <button type="button" class="theme-filter-btn" onclick="filterPromesTheme('TEMA1', this)">Tema 1: Sarana Sekolah (P1–P9 • Termasuk UH 1)</button>
+          <button type="button" class="theme-filter-btn" onclick="filterPromesTheme('TEMA2', this)">Tema 2: Alat Sekolah (P10–P18 • Termasuk UH 2 &amp; Asesmen Akhir Genap)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Pertemuan</th>
+                <th style="width:175px;">Tema &amp; Maharah</th>
+                <th>Materi &amp; Aktivitas Pembelajaran</th>
+                <th style="width:165px;">Evaluasi / Keterangan</th>
+                <th>Integrasi Panca Cinta</th>
+              </tr>
+            </thead>
+            <tbody id="promes-theme-tbody">
+              <tr data-theme="TEMA1"><td><strong>P1 – P2</strong></td><td><strong>Tema 1: Sarana Sekolah</strong><br /><span class="muted">Mufradat &amp; Istima'</span></td><td>Pengenalan kosakata ruang/sarana sekolah (<span class="arabic-inline">الْمَدْرَسَةُ، الْفَصْلُ، الْمَكْتَبَةُ، الْمَلْعَبُ</span>) &amp; bunyi Qaf/Kaf</td><td>Formatif Lisan &amp; LKPD A</td><td>Cinta Ilmu &amp; Cinta Rasul</td></tr>
+              <tr data-theme="TEMA1"><td><strong>P3 – P4</strong></td><td><strong>Tema 1: Sarana Sekolah</strong><br /><span class="muted">Qira'ah</span></td><td>Membaca nyaring teks pendek berharakat tentang fasilitas sekolah &amp; pemahaman makna</td><td>Formatif Baca &amp; LKPD B</td><td>Cinta Allah (syukur fasilitas)</td></tr>
+              <tr data-theme="TEMA1"><td><strong>P5 – P6</strong></td><td><strong>Tema 1: Sarana Sekolah</strong><br /><span class="muted">Hiwar</span></td><td>Tanya jawab sederhana menanyakan lokasi/keberadaan sarana di MTsN 3 Gorontalo</td><td>Unjuk Kerja Dialog</td><td>Cinta Sesama (santun berdialog)</td></tr>
+              <tr data-theme="TEMA1"><td><strong>P7 – P8</strong></td><td><strong>Tema 1: Sarana Sekolah</strong><br /><span class="muted">Kitabah</span></td><td>Menyalin kosakata/kalimat berharakat tentang sarana sekolah &amp; adab menjaga kebersihan</td><td>Portofolio Tulisan</td><td>Cinta Tanah Air (kebersihan)</td></tr>
+              <tr data-theme="TEMA1"><td><strong>P9</strong></td><td><strong>Tema 1: Sarana Sekolah</strong><br /><span class="badge">UH Tema 1</span></td><td><strong>Ulangan Harian (UH) Tema 1</strong> mencakup 4 maharah sarana sekolah + tindak lanjut</td><td><strong>UH Tema 1 (Sumatif Lingkup Materi 1)</strong></td><td>Cinta Ilmu (kejujuran belajar)</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P10 – P11</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="muted">Mufradat &amp; Istima'</span></td><td>Kosakata perlengkapan belajar (<span class="arabic-inline">الْقَلَمُ، الْكِتَابُ، الدَّفْتَرُ، الْمِسْطَرَةُ، الْمِمْحَاةُ، الْحَقِيبَةُ</span>) &amp; Sin/Syin</td><td>Formatif Audio &amp; LKPD A</td><td>Cinta Ilmu &amp; Cinta Rasul</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P12 – P13</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="muted">Qira'ah &amp; Numerasi</span></td><td>Membaca teks perlengkapan belajar &amp; menghitung jumlah alat tulis/buku di kelas</td><td>LKPD B &amp; C (Numerasi)</td><td>Cinta Allah (ketelitian)</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P14 – P15</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="muted">Hiwar &amp; Koding CT</span></td><td>Dialog meminjam/menanyakan alat sekolah &amp; Koding Unplugged algoritma merawat buku</td><td>Unjuk Kerja &amp; LKPD D</td><td>Cinta Sesama (berbagi alat)</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P16</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="muted">Kitabah &amp; P5RA</span></td><td>Menyalin kosakata/kalimat berharakat alat sekolah &amp; jurnal refleksi P5RA</td><td>LKPD E &amp; Proyek Mini</td><td>Cinta Tanah Air (merawat milik)</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P17</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="badge">UH Tema 2</span></td><td><strong>Ulangan Harian (UH) Tema 2</strong> mencakup 4 maharah alat sekolah + remedial/pengayaan</td><td><strong>UH Tema 2 (Sumatif Lingkup Materi 2)</strong></td><td>Cinta Ilmu (ketekunan)</td></tr>
+              <tr data-theme="TEMA2"><td><strong>P18</strong></td><td><strong>Tema 2: Alat Sekolah</strong><br /><span class="badge">Asesmen Akhir Genap</span></td><td><strong>Asesmen Akhir Semester Genap (UAS)</strong> &amp; rekapitulasi capaian belajar semester genap</td><td><strong>Asesmen Akhir Genap (UAS)</strong></td><td>Cinta Allah, Ilmu &amp; Tanah Air</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2.3 Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)</h2>
+        <div class="grid-3">
+          <div class="mini-box">
+            <strong>Perlu Bimbingan (0–69)</strong>
+            <p class="muted" style="margin:6px 0 0 0;">Memerlukan pendampingan dalam mengenali kosakata dasar, membedakan bunyi Qaf/Kaf/Sin/Syin, atau menyalin huruf berharakat.</p>
+          </div>
+          <div class="mini-box">
+            <strong>Berkembang / Tuntas (70–85)</strong>
+            <p class="muted" style="margin:6px 0 0 0;">Mampu mengidentifikasi kosakata wajib, merespon audio <em>istima'</em>, membaca kalimat pendek, dan menghitung alat belajar.</p>
+          </div>
+          <div class="mini-box">
+            <strong>Membudaya / Mahir (86–100)</strong>
+            <p class="muted" style="margin:6px 0 0 0;">Mandiri dan fasih dalam 4 maharah, numerasi, serta algoritma merawat buku dan meneladani nilai Panca Cinta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODUL AJAR -->
+    <section id="tab-modul" class="tab-panel">
+      <div class="card">
+        <h2>3.1 Informasi Umum Modul Ajar (Kurikulum Merdeka &amp; KMA 1503/2025)</h2>
+        <div class="theme-filter-group no-print" role="group" aria-label="Pilih Modul Per Tema">
+          <button type="button" class="theme-filter-btn active" onclick="switchModulTheme('TEMA1', this)">Modul Tema 1: Sarana Sekolah (P1–P9 • Termasuk UH 1)</button>
+          <button type="button" class="theme-filter-btn" onclick="switchModulTheme('TEMA2', this)">Modul Tema 2: Alat Sekolah (P10–P18 • Termasuk UH 2 &amp; Asesmen Akhir Genap)</button>
+        </div>
+        <div id="modul-tema1-block">
+          <div class="callout" style="margin-bottom:10px;">
+            <strong>Modul Tema 1 — <span class="arabic-inline">الْمَرَافِقُ الْمَدْرَسِيَّةُ</span> (Sarana Sekolah):</strong> Alokasi <strong>9 Pertemuan Efektif</strong> (Pertemuan 1–8 KBM 4 maharah bertahap + <strong>Pertemuan 9: UH Tema 1</strong>). Fokus pengenalan fasilitas madrasah di MTsN 3 Kabupaten Gorontalo (<span class="arabic-inline">الْفَصْلُ، الْمَكْتَبَةُ، الْمَلْعَبُ، الْمَسْجِدُ، الْمَقْصِفُ، دَوْرَةُ الْمِيَاهِ</span>).
+          </div>
+        </div>
+        <div id="modul-tema2-block" style="display:none;">
+          <div class="callout" style="margin-bottom:10px;">
+            <strong>Modul Tema 2 — <span class="arabic-inline">الْأَدَوَاتُ الْمَدْرَسِيَّةُ</span> (Alat Sekolah):</strong> Alokasi <strong>9 Pertemuan Efektif</strong> (Pertemuan 10–16 KBM 4 maharah, numerasi, &amp; Koding Unplugged + <strong>Pertemuan 17: UH Tema 2</strong> + <strong>Pertemuan 18: Asesmen Akhir Genap / UAS</strong>). Fokus kosakata perlengkapan belajar (<span class="arabic-inline">الْقَلَمُ، الْكِتَابُ، الدَّفْتَرُ، الْمِسْطَرَةُ، الْمِمْحَاةُ، الْحَقِيبَةُ</span>).
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="mini-box"><strong>Identitas:</strong> MTsN 3 Kabupaten Gorontalo • Kelas VII (7A–7G) • Semester Genap 2026/2027</div>
+          <div class="mini-box"><strong>Alokasi Waktu:</strong> 18 Pertemuan Efektif (2 Tema × 9 Pertemuan • 3 × 40 Menit)</div>
+          <div class="mini-box"><strong>Nilai Panca Cinta:</strong> Cinta Allah, Cinta Rasul, Cinta Ilmu, Cinta Sesama, &amp; Cinta Tanah Air</div>
+        </div>
+
+        <h3>3.2 Tujuan Pembelajaran (4 Ranah)</h3>
+        <ol style="margin:6px 0 0 18px; padding:0; font-size:0.9rem;">
+          <li><strong>Kognitif:</strong> Mengidentifikasi 13 kosakata wajib sarana &amp; alat sekolah serta menyelesaikan numerasi kuantitas alat belajar.</li>
+          <li><strong>Afektif (Panca Cinta):</strong> Menunjukkan adab menyimak, rasa syukur, kepedulian terhadap teman, dan tanggung jawab merawat fasilitas madrasah.</li>
+          <li><strong>Keterampilan Menyimak &amp; Berbicara:</strong> Membedakan bunyi huruf <em>Qaf, Kaf, Sin, Syin</em>, membaca berharakat, dan berdialog sederhana.</li>
+          <li><strong>Berpikir Komputasional (CT):</strong> Menerapkan dekomposisi, pengenalan pola, abstraksi, dan algoritma merawat buku.</li>
+        </ol>
+
+        <h3>3.3 Pemahaman Bermakna &amp; Pertanyaan Pemantik</h3>
+        <div class="callout">
+          <strong>Pemahaman Bermakna:</strong> Mengenal kosakata sarana dan alat sekolah dalam bahasa Arab melatih ketelitian, adab berkomunikasi, dan kepedulian merawat lingkungan belajar di MTsN 3 Kabupaten Gorontalo.<br />
+          <strong>Pertanyaan Pemantik:</strong> (1) Bagaimana perasaanmu melihat ruang kelas yang bersih dan tertata? (2) Apa perbedaan pelafalan <span class="arabic-inline">الْقَلَمُ</span> dan <span class="arabic-inline">الْكِتَابُ</span>? (3) Bagaimana urutan langkah yang tepat merawat buku agar awet?
+        </div>
+
+        <h3>3.4 Skenario Langkah Pembelajaran Inti (120 Menit / Pertemuan)</h3>
+        <div class="grid-2">
+          <div class="mini-box"><strong>1. Kegiatan Awal (15 Menit):</strong> Salam hangat, doa pembuka, presensi, apersepsi lingkungan madrasah, dan penyampaian tujuan belajar.</div>
+          <div class="mini-box"><strong>2. Kegiatan Inti — 4 Maharah &amp; CT (85 Menit):</strong> Latihan <em>Mufradat &amp; Istima'</em> (audio &amp; pelafalan), <em>Qira'ah</em> &amp; numerasi benda, <em>Hiwar</em> berpasangan, <em>Kitabah</em> menyalin berharakat, serta Koding Unplugged merawat buku.</div>
+          <div class="mini-box"><strong>3. Kegiatan Penutup (20 Menit):</strong> Refleksi Panca Cinta, penguatan kesimpulan materi, pemberian umpan balik/tugas latihan, dan doa penutup.</div>
+          <div class="mini-box"><strong>4. Diferensiasi, Remedial &amp; Pengayaan:</strong> Pendampingan kartu kata/audio bagi peserta didik yang memerlukan bimbingan; pengayaan merangkai kalimat sederhana &amp; tutor sebaya bagi yang sudah mahir.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ASESMEN & BANK SOAL -->
+    <section id="tab-asesmen" class="tab-panel">
+      <div class="card">
+        <h2>4.1 Asesmen Diagnostik &amp; Rubrik Sikap Panca Cinta</h2>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>Asesmen Diagnostik Awal:</strong> Mengukur kesiapan mengenal huruf hijaiyah berharakat, kosakata dasar benda sekolah, dan kepercayaan diri melafalkan bunyi bahasa Arab.
+          </div>
+          <div class="mini-box">
+            <strong>Skala Sikap Panca Cinta:</strong> <em>Belum Terlihat</em>, <em>Mulai Berkembang</em>, <em>Berkembang</em>, dan <em>Membudaya</em> pada 5 pilar kasih sayang.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4.2 Bank Soal Formatif &amp; Sumatif (Beserta Kunci Jawaban)</h2>
+        <ol style="margin:6px 0 0 18px; padding:0; font-size:0.9rem;">
+          <li>Arti kata <span class="arabic-inline">الْمَكْتَبَةُ</span> adalah... — <strong>Kunci: B (Perpustakaan)</strong></li>
+          <li>Kalimat <span class="arabic-inline">مَدْرَسَتِي جَمِيلَةٌ</span> artinya... — <strong>Kunci: A (Sekolahku indah)</strong></li>
+          <li>Benda yang digunakan untuk menulis di buku tulis adalah <span class="arabic-inline">الْقَلَمُ</span> — <strong>Kunci: C (Pena)</strong></li>
+          <li>Tempat melaksanakan shalat berjamaah di madrasah disebut <span class="arabic-inline">الْمَسْجِدُ</span> — <strong>Kunci: C (Masjid)</strong></li>
+          <li>Jika ada 2 buku dan 3 pena, jumlah seluruh benda adalah 5 — <strong>Kunci: C (5)</strong></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TAB 5: MATERI, AUDIO & LKPD -->
+    <section id="tab-materi" class="tab-panel">
+      <div class="card">
+        <h2>5.1 Teks Bacaan Berharakat &amp; Audio Maharah Al-Istima'</h2>
+        <p class="arabic">
+          مَدْرَسَتِي جَمِيلَةٌ. هَذِهِ مَدْرَسَتِي فِي الْغُورُونْتَالُو. فِي الْمَدْرَسَةِ فَصْلٌ، وَمَكْتَبَةٌ، وَمَلْعَبٌ، وَمَسْجِدٌ، وَمَقْصِفٌ، وَدَوْرَةُ الْمِيَاهِ. فِي الْحَقِيبَةِ قَلَمٌ، وَكِتَابٌ، وَدَفْتَرٌ، وَمِسْطَرَةٌ، وَمِمْحَاةٌ.
+        </p>
+        <div class="toolbar">
+          <button type="button" class="btn btn-primary" onclick="speakArabicScript()">Putar Audio Istima' (TTS)</button>
+          <button type="button" class="btn" onclick="stopArabicScript()">Hentikan Audio</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5.2 Glosarium Kosakata Inti</h2>
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th>Arab Berharakat</th>
+                <th>Latin</th>
+                <th>Arti Bahasa Indonesia</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="arabic-inline">الْمَدْرَسَةُ</span></td><td>Al-Madrasah</td><td>Sekolah</td></tr>
+              <tr><td><span class="arabic-inline">الْفَصْلُ</span></td><td>Al-Fashl</td><td>Kelas</td></tr>
+              <tr><td><span class="arabic-inline">الْمَكْتَبَةُ</span></td><td>Al-Maktabah</td><td>Perpustakaan</td></tr>
+              <tr><td><span class="arabic-inline">الْمَلْعَبُ</span></td><td>Al-Mal'ab</td><td>Lapangan</td></tr>
+              <tr><td><span class="arabic-inline">الْمَسْجِدُ</span></td><td>Al-Masjid</td><td>Masjid / Musholla</td></tr>
+              <tr><td><span class="arabic-inline">الْمَقْصِفُ</span></td><td>Al-Maqshif</td><td>Kantin</td></tr>
+              <tr><td><span class="arabic-inline">دَوْرَةُ الْمِيَاهِ</span></td><td>Dauratul Miyah</td><td>Toilet</td></tr>
+              <tr><td><span class="arabic-inline">الْقَلَمُ</span></td><td>Al-Qalam</td><td>Pena</td></tr>
+              <tr><td><span class="arabic-inline">الْكِتَابُ</span></td><td>Al-Kitab</td><td>Buku</td></tr>
+              <tr><td><span class="arabic-inline">الدَّفْتَرُ</span></td><td>Ad-Daftar</td><td>Buku Tulis</td></tr>
+              <tr><td><span class="arabic-inline">الْمِسْطَرَةُ</span></td><td>Al-Mistharah</td><td>Penggaris</td></tr>
+              <tr><td><span class="arabic-inline">الْمِمْحَاةُ</span></td><td>Al-Mimhah</td><td>Penghapus</td></tr>
+              <tr><td><span class="arabic-inline">الْحَقِيبَةُ</span></td><td>Al-Haqibah</td><td>Tas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5.3 LKPD (Aktivitas A s.d. E) &amp; Koding Unplugged</h2>
+        <div class="callout">
+          <strong>Aktivitas D — Koding Unplugged ("Algoritma Merawat Buku"):</strong><br />
+          [1] Cuci tangan sebelum memegang buku → [2] Baca &amp; pahami pelajaran dengan tertib → [3] Rapikan kembali ke meja/rak → [4] Masukkan ke <span class="arabic-inline">الْحَقِيبَةُ</span> dengan penuh kasih sayang.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ABSENSI, BUKU NILAI & DB SISWA -->
+    <section id="tab-db" class="tab-panel">
+      <div class="card">
+        <h2>6.1 Daftar Hadir Peserta Didik</h2>
+        <div class="toolbar">
+          <label for="kelas-select-attendance"><strong>Pilih Kelas:</strong></label>
+          <select id="kelas-select-attendance" onchange="changeActiveClass(this.value)">
+            <option value="7A">Kelas 7A</option>
+            <option value="7B">Kelas 7B</option>
+            <option value="7C">Kelas 7C</option>
+            <option value="7D">Kelas 7D</option>
+            <option value="7E">Kelas 7E</option>
+            <option value="7F">Kelas 7F</option>
+            <option value="7G">Kelas 7G</option>
+          </select>
+          <button type="button" class="btn" onclick="resetAttendanceCurrentClass()">Reset Hadir Semua</button>
+          <span class="muted">Kelas Aktif: <strong id="att-class-label">VII-A</strong> • Semester Genap 2026/2027</span>
+        </div>
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th style="width:48px;">No</th>
+                <th style="width:120px;">NIS / Kode</th>
+                <th>Nama Peserta Didik</th>
+                <th style="width:145px;">Kehadiran</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6.2 BUKU NILAI UTAMA -->
+      <div class="card">
+        <div class="toolbar no-print" style="margin-top:0; margin-bottom:12px;">
+          <strong style="color:#064e3b;">Lompat Cepat:</strong>
+          <button type="button" class="btn" onclick="document.querySelector('#tab-db h2').scrollIntoView({behavior:'smooth'})">6.1 Daftar Hadir</button>
+          <button type="button" class="btn" onclick="document.getElementById('gradebook-tbody').closest('.card').scrollIntoView({behavior:'smooth'})">6.2 Buku Nilai &amp; Proses</button>
+          <button type="button" class="btn" onclick="document.getElementById('maharah-gradebook-tbody').closest('.card').scrollIntoView({behavior:'smooth'})">6.3 Rekap Maharah (Excel)</button>
+          <button type="button" class="btn" onclick="document.getElementById('student-db-tbody').closest('.card').scrollIntoView({behavior:'smooth'})">6.4 Database Siswa</button>
+        </div>
+        <h2>6.2 Buku Nilai / Rekapitulasi Asesmen Terpadu</h2>
+        <div class="toolbar">
+          <label for="kelas-select-gradebook"><strong>Pilih Kelas:</strong></label>
+          <select id="kelas-select-gradebook" onchange="changeActiveClass(this.value)">
+            <option value="7A">Kelas 7A</option>
+            <option value="7B">Kelas 7B</option>
+            <option value="7C">Kelas 7C</option>
+            <option value="7D">Kelas 7D</option>
+            <option value="7E">Kelas 7E</option>
+            <option value="7F">Kelas 7F</option>
+            <option value="7G">Kelas 7G</option>
+          </select>
+          <button type="button" class="btn btn-primary" onclick="syncKnowledgeSkillFromMaharah(true)">Sinkronkan Pengetahuan &amp; Keterampilan Otomatis</button>
+          <span class="muted"><strong>Pengetahuan</strong> otomatis dari rata-rata <em>Sima'i &amp; Qira'ah</em>, <strong>Keterampilan</strong> dari <em>Hiwar &amp; Kitabah</em> (bisa diubah manual kapan saja).</span>
+        </div>
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th style="width:46px;">No</th>
+                <th>Nama Peserta Didik (<span id="grade-class-label">Kelas 7A</span>)</th>
+                <th style="width:165px;">Sikap (Panca Cinta)</th>
+                <th style="width:110px;">Nilai Proses</th>
+                <th style="width:110px;">Pengetahuan</th>
+                <th style="width:110px;">Keterampilan</th>
+                <th style="width:115px; text-align:center;">Akumulasi Rata-Rata</th>
+              </tr>
+            </thead>
+            <tbody id="gradebook-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6.3 REKAP NILAI PER MAHARAH (GAYA EXCEL — 2 ASPEK PER MAHARAH) -->
+      <div class="card">
+        <h2>6.3 Rekap Nilai per Maharah (Gaya Excel — 2 Aspek per Maharah)</h2>
+        <p class="muted">
+          Lembar kerja bergaya Excel untuk peserta didik pemula: setiap maharah memiliki <strong>2 aspek penilaian</strong> (skala 0–100), rata-rata masing-masing maharah, dan <strong>Akumulasi Rata-Rata</strong> otomatis.
+        </p>
+        <div style="overflow-x:auto; border:1px solid #94a3b8; border-radius:8px; background:#ffffff; margin-top:10px;">
+          <table style="border-collapse:collapse; width:100%; min-width:1240px; font-size:12.5px; font-variant-numeric:tabular-nums;">
+            <thead>
+              <tr style="background:#065f46; color:#ffffff;">
+                <th rowspan="2" style="width:44px; text-align:center; border:1px solid #94a3b8; padding:8px 6px;">No</th>
+                <th rowspan="2" style="min-width:195px; text-align:left; border:1px solid #94a3b8; padding:8px 10px;">Nama Peserta Didik (<span id="maharah-class-label">Kelas 7A</span>)</th>
+                <th colspan="3" style="text-align:center; border:1px solid #94a3b8; padding:7px 6px; background:#065f46;">1. Sima'i (Menyimak)</th>
+                <th colspan="3" style="text-align:center; border:1px solid #94a3b8; padding:7px 6px; background:#047857;">2. Qira'ah (Membaca)</th>
+                <th colspan="3" style="text-align:center; border:1px solid #94a3b8; padding:7px 6px; background:#065f46;">3. Hiwar (Berbicara)</th>
+                <th colspan="3" style="text-align:center; border:1px solid #94a3b8; padding:7px 6px; background:#047857;">4. Kitabah (Menulis)</th>
+                <th rowspan="2" style="width:105px; text-align:center; border:1px solid #94a3b8; padding:8px 6px; background:#064e3b;">Akumulasi Rata-Rata</th>
+              </tr>
+              <tr style="background:#f1f5f9; color:#0f172a; font-size:11.5px;">
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Menulis Tepat B. Arab</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Mencocokkan Gambar</th>
+                <th style="width:64px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px; background:#d1fae5; color:#064e3b; font-weight:700;">Rata-Rata</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Fashohatul Lisan</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Fahmu 'Ala Maqro'</th>
+                <th style="width:64px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px; background:#d1fae5; color:#064e3b; font-weight:700;">Rata-Rata</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Menyapa &amp; Menjawab</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Pelafalan Kosakata</th>
+                <th style="width:64px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px; background:#d1fae5; color:#064e3b; font-weight:700;">Rata-Rata</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Menyalin Huruf Rapi</th>
+                <th style="width:86px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px;">Menulis Kata Sederhana</th>
+                <th style="width:64px; text-align:center; border:1px solid #cbd5e1; padding:6px 4px; background:#d1fae5; color:#064e3b; font-weight:700;">Rata-Rata</th>
+              </tr>
+            </thead>
+            <tbody id="maharah-gradebook-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6.4 DATABASE SISWA KELAS 7A-7G -->
+      <div class="card">
+        <h2>6.4 Database Terpusat Peserta Didik Kelas 7 (7A–7G)</h2>
+        <div class="toolbar">
+          <span>Total Terdaftar: <strong id="db-total-count">189 Siswa</strong></span>
+          <select id="db-filter-class" onchange="renderStudentDatabaseTable()">
+            <option value="ALL">Semua Kelas (7A–7G)</option>
+            <option value="7A">Kelas 7A</option>
+            <option value="7B">Kelas 7B</option>
+            <option value="7C">Kelas 7C</option>
+            <option value="7D">Kelas 7D</option>
+            <option value="7E">Kelas 7E</option>
+            <option value="7F">Kelas 7F</option>
+            <option value="7G">Kelas 7G</option>
+          </select>
+          <input type="text" id="db-search-input" placeholder="Cari nama atau NIS/kode..." oninput="renderStudentDatabaseTable()" />
+          <button type="button" class="btn" onclick="exportStudentDatabaseJSON()">Ekspor JSON</button>
+          <button type="button" class="btn btn-danger" onclick="resetStudentDatabaseDefault()">Reset DB Awal</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="hidden" id="edit-student-id" value="" />
+          <select id="form-student-class">
+            <option value="7A">7A</option>
+            <option value="7B">7B</option>
+            <option value="7C">7C</option>
+            <option value="7D">7D</option>
+            <option value="7E">7E</option>
+            <option value="7F">7F</option>
+            <option value="7G">7G</option>
+          </select>
+          <input type="text" id="form-student-nis" placeholder="NIS / Kode (Opsional)" />
+          <input type="text" id="form-student-name" style="min-width:220px;" placeholder="Nama Lengkap Peserta Didik..." />
+          <button type="button" class="btn btn-primary" onclick="saveStudentForm()">+ Simpan Siswa</button>
+          <button type="button" class="btn" onclick="cancelEditStudent()">Batal</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th style="width:48px;">No</th>
+                <th style="width:76px;">Kelas</th>
+                <th style="width:120px;">NIS / Kode</th>
+                <th>Nama Lengkap Peserta Didik</th>
+                <th style="width:140px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="student-db-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: MODE LATIHAN / UH SISWA (SOAL ACAK & AUTO-REKAP) -->
+    <section id="tab-ujian" class="tab-panel">
+      <div class="card">
+        <h2>7.1 Portal Latihan &amp; Ulangan Harian (UH) Peserta Didik</h2>
+        <p class="muted">
+          Peserta didik memilih <strong>Kelas</strong>, <strong>Nama Lengkap</strong>, dan <strong>Paket UH (1–4)</strong>. Urutan soal dan opsi jawaban <strong>diacak otomatis</strong> untuk setiap peserta didik, dan nilainya langsung masuk ke <strong>Buku Nilai &amp; Rekap Maharah (Tab 6)</strong>.
+        </p>
+
+        <div class="toolbar">
+          <div>
+            <label for="quiz-class-select" style="display:block; font-size:0.78rem; font-weight:700;">1. Pilih Kelas</label>
+            <select id="quiz-class-select" onchange="populateQuizStudents()">
+              <option value="7A">Kelas 7A</option>
+              <option value="7B">Kelas 7B</option>
+              <option value="7C">Kelas 7C</option>
+              <option value="7D">Kelas 7D</option>
+              <option value="7E">Kelas 7E</option>
+              <option value="7F">Kelas 7F</option>
+              <option value="7G">Kelas 7G</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-student-select" style="display:block; font-size:0.78rem; font-weight:700;">2. Pilih Nama Peserta Didik</label>
+            <select id="quiz-student-select" style="min-width:230px;"></select>
+          </div>
+          <div>
+            <label for="quiz-uh-select" style="display:block; font-size:0.78rem; font-weight:700;">3. Pilih Paket Latihan / UH</label>
+            <select id="quiz-uh-select">
+              <option value="UH1">UH 1 — Sima'i (Menyimak &amp; Mufradat)</option>
+              <option value="UH2">UH 2 — Qira'ah (Membaca &amp; Memahami)</option>
+              <option value="UH3">UH 3 — Hiwar (Percakapan &amp; Sapaan)</option>
+              <option value="UH4">UH 4 — Kitabah (Menulis &amp; Menyusun Kata)</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end;">
+            <button type="button" class="btn btn-primary" onclick="startRandomizedQuiz()">Mulai Latihan / UH (Acak Soal)</button>
+          </div>
+        </div>
+
+        <div id="quiz-workspace" style="margin-top:14px;">
+          <div class="callout">
+            Pilih <strong>Kelas</strong>, <strong>Nama Peserta Didik</strong>, dan <strong>Paket UH</strong> di atas, lalu klik <strong>Mulai Latihan / UH (Acak Soal)</strong> untuk menampilkan lembar soal acak.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CLASSES_LIST = ['7A', '7B', '7C', '7D', '7E', '7F', '7G'];
+    const STORAGE_KEY = 'mtsn3_gorontalo_arab7_genap_2026_v2';
+
+    const DEFAULT_STUDENTS = {
+      '7A': [
+        { id: '7A-01', nis: '-', name: 'Abdul Djalil Hinelo' },
+        { id: '7A-02', nis: '-', name: 'Abd. Hakim Buheli' },
+        { id: '7A-03', nis: '-', name: 'Elfatah Arya P Sian Sugito' },
+        { id: '7A-04', nis: '-', name: 'Ervito Alifiandr Agan' },
+        { id: '7A-05', nis: '-', name: 'Fahri Lamusu' },
+        { id: '7A-06', nis: '-', name: 'Fajar Athari Bilondatu' },
+        { id: '7A-07', nis: '-', name: 'Moh. Aril Ramadhani Pidu' },
+        { id: '7A-08', nis: '-', name: 'Moh. Haykal Buloto' },
+        { id: '7A-09', nis: '-', name: 'Muh. Bilal Modjo' },
+        { id: '7A-10', nis: '-', name: 'Nandito Ferhald Suryanto' },
+        { id: '7A-11', nis: '-', name: 'Nazril Usman' },
+        { id: '7A-12', nis: '-', name: 'Raka Gusti Igiasi Tadulo' },
+        { id: '7A-13', nis: '-', name: "Nur'ain Zaskia Alimun" },
+        { id: '7A-14', nis: '-', name: "Nur'ain Azzahra Mahmud" },
+        { id: '7A-15', nis: '-', name: 'Nurhapsyifa Suwandi' },
+        { id: '7A-16', nis: '-', name: 'Sartin Parmin' },
+        { id: '7A-17', nis: '-', name: 'Shahira Bachtiar' },
+        { id: '7A-18', nis: '-', name: 'Mulia Saputri Koki' },
+        { id: '7A-19', nis: '-', name: 'Musdalifah Husuna' },
+        { id: '7A-20', nis: '-', name: 'Mutia Latifa Gafar' },
+        { id: '7A-21', nis: '-', name: 'Nabila Puti Aliysia' },
+        { id: '7A-22', nis: '-', name: 'Adelia Wumu' },
+        { id: '7A-23', nis: '-', name: 'Adelia Putri Yahya' },
+        { id: '7A-24', nis: '-', name: 'Khansa Aurora Kuki' },
+        { id: '7A-25', nis: '-', name: 'Khumayira Nur Said' },
+        { id: '7A-26', nis: '-', name: 'Klara Niko Batena' },
+        { id: '7A-27', nis: '-', name: 'Azzahra Merinka Rachman' }
+      ],
+      '7B': [
+        { id: '7B-01', nis: '1234501', name: 'Muh. Dwi Putra Jafri' },
+        { id: '7B-02', nis: '1234502', name: 'Fadil Putra Pradana' },
+        { id: '7B-03', nis: '-', name: 'Muh. Fajar Anugrah Ointu' },
+        { id: '7B-04', nis: '-', name: 'Moh. Farhan A. Bakari' },
+        { id: '7B-05', nis: '-', name: 'Fadil Muh. Batalipu' },
+        { id: '7B-06', nis: '-', name: 'Fahmi Ismail M. Hasan' },
+        { id: '7B-07', nis: '-', name: 'Rajif Putra Regu' },
+        { id: '7B-08', nis: '-', name: 'Ramdan Ismail' },
+        { id: '7B-09', nis: '-', name: 'Syawal Ali' },
+        { id: '7B-10', nis: '-', name: 'Muh. Alif Dunggio' },
+        { id: '7B-11', nis: '-', name: 'Muh. Bilal Pratama' },
+        { id: '7B-12', nis: '-', name: 'Muh. Saiful Noho' },
+        { id: '7B-13', nis: '-', name: 'Nadin Azzahra Bakari' },
+        { id: '7B-14', nis: '-', name: 'Nadifa Aulia Mahadjani' },
+        { id: '7B-15', nis: '-', name: 'Nafiza Magfira Djibu' },
+        { id: '7B-16', nis: '-', name: 'Aina Anandia Putri R Ali' },
+        { id: '7B-17', nis: '-', name: 'Aira Naila Artarnasyam' },
+        { id: '7B-18', nis: '-', name: 'Aisya Nur Atalia Yahya' },
+        { id: '7B-19', nis: '-', name: 'NursaQidah P. Padang' },
+        { id: '7B-20', nis: '-', name: 'Nurul Sahnaz A.F Hilumalo' },
+        { id: '7B-21', nis: '-', name: 'Nuzrul Fida Lahiyali' },
+        { id: '7B-22', nis: '-', name: 'Sri Jubaida Uno' },
+        { id: '7B-23', nis: '-', name: 'Syafira Puyri Samadi' },
+        { id: '7B-24', nis: '-', name: 'Syafira Y Jafar' },
+        { id: '7B-25', nis: '-', name: 'Maringka Maharani Buka' },
+        { id: '7B-26', nis: '-', name: 'Marsya Maram' },
+        { id: '7B-27', nis: '-', name: 'Maryam Ismail Karim' },
+        { id: '7B-28', nis: '-', name: 'Aura Latisa Aqweena S.S' }
+      ],
+      '7C': [
+        { id: '7C-01', nis: '1234501', name: 'Muh. Khairul Azzam Ardjaja' },
+        { id: '7C-02', nis: '1234502', name: 'Alfat Muh. Ulkiba' },
+        { id: '7C-03', nis: '-', name: 'Ali Yahya Mawardi' },
+        { id: '7C-04', nis: '-', name: 'Alif Dj. Nani' },
+        { id: '7C-05', nis: '-', name: 'Syean Abizar Bakri' },
+        { id: '7C-06', nis: '-', name: 'Muh. Rangga Bumulo' },
+        { id: '7C-07', nis: '-', name: 'Moh. Abizar Sun Lasoma' },
+        { id: '7C-08', nis: '-', name: 'Ziar Fikri S. Katili' },
+        { id: '7C-09', nis: '-', name: 'Muh. Khairil Bachreazy' },
+        { id: '7C-10', nis: '-', name: 'Moh. Rivaldi Antu' },
+        { id: '7C-11', nis: '-', name: 'Moh. Suryadi Bagou' },
+        { id: '7C-12', nis: '-', name: 'Afaf Ramadhani Asy Syaima' },
+        { id: '7C-13', nis: '-', name: 'Afika Pratiwi A.Tomelo' },
+        { id: '7C-14', nis: '-', name: 'Afika Inara Ayunda Alayya' },
+        { id: '7C-15', nis: '-', name: 'St. Khumairah Abas' },
+        { id: '7C-16', nis: '-', name: 'Afni Aulia Kasim' },
+        { id: '7C-17', nis: '-', name: 'Sri Alifah Dawali' },
+        { id: '7C-18', nis: '-', name: 'Pratishta Rayadinata' },
+        { id: '7C-19', nis: '-', name: 'Putri Salsabila Pongoliu' },
+        { id: '7C-20', nis: '-', name: 'Nazifah Astila Rahma Karim' },
+        { id: '7C-21', nis: '-', name: 'Anisa Idrus' },
+        { id: '7C-22', nis: '-', name: 'Hajriaty Hapsa Arif' },
+        { id: '7C-23', nis: '-', name: 'Agila Daud' },
+        { id: '7C-24', nis: '-', name: 'Mukmin Abas Giu' },
+        { id: '7C-25', nis: '-', name: 'Sakira Ajahra' },
+        { id: '7C-26', nis: '-', name: 'Nafla Syaqira Prasetia' },
+        { id: '7C-27', nis: '-', name: 'Gadira Arisah' },
+        { id: '7C-28', nis: '-', name: 'Adelia Mahmud' }
+      ],
+      '7D': [
+        { id: '7D-01', nis: '1234501', name: 'Gafarullah Ente' },
+        { id: '7D-02', nis: '1234502', name: 'Hairun Mutalib Usman' },
+        { id: '7D-03', nis: '-', name: 'Abd. Rahman Gani' },
+        { id: '7D-04', nis: '-', name: 'Abizar Rizki Mohamad' },
+        { id: '7D-05', nis: '-', name: 'Rafa Naufal Suleman' },
+        { id: '7D-06', nis: '-', name: 'Rahmad Ikbal Tuli' },
+        { id: '7D-07', nis: '-', name: 'Asyraf Palalu' },
+        { id: '7D-08', nis: '-', name: 'Aqmal Feb. Naida' },
+        { id: '7D-09', nis: '-', name: 'Moh. Alfhazril' },
+        { id: '7D-10', nis: '-', name: 'Moh. Djamil Asshobari' },
+        { id: '7D-11', nis: '-', name: 'Moh. Fadhil Faisal' },
+        { id: '7D-12', nis: '-', name: 'Latifa Indah Abdullah' },
+        { id: '7D-13', nis: '-', name: 'Letisa Karlita Aquina' },
+        { id: '7D-14', nis: '-', name: 'Alika Neva Lahamutu' },
+        { id: '7D-15', nis: '-', name: 'Alisya Nurmaulida Hunawa' },
+        { id: '7D-16', nis: '-', name: 'Siti Khumairah Pakaya' },
+        { id: '7D-17', nis: '-', name: 'Siti Qumaira Sadiki' },
+        { id: '7D-18', nis: '-', name: 'Siti Regina Abdullah' },
+        { id: '7D-19', nis: '-', name: 'Balqis Khairunnisa Asi' },
+        { id: '7D-20', nis: '-', name: 'Cahya Nur Aswad' },
+        { id: '7D-21', nis: '-', name: 'Chairunnisa Abubakar' },
+        { id: '7D-22', nis: '-', name: 'Fatmawati Doya' },
+        { id: '7D-23', nis: '-', name: 'Nagita Domili' },
+        { id: '7D-24', nis: '-', name: 'Nurhayati Yunus' },
+        { id: '7D-25', nis: '-', name: 'Nurjahra Dapato' },
+        { id: '7D-26', nis: '-', name: 'Inaya Rahmatia Zahra' },
+        { id: '7D-27', nis: '-', name: 'Isra Bilontalo' },
+        { id: '7D-28', nis: '-', name: 'Sartin Latif' }
+      ],
+      '7E': [
+        { id: '7E-01', nis: '1234501', name: 'Hanif Abad Lamondji' },
+        { id: '7E-02', nis: '1234502', name: 'Faturrahman K UI' },
+        { id: '7E-03', nis: '-', name: 'Moh. Allfahri Akase' },
+        { id: '7E-04', nis: '-', name: 'Moh. Irsan Dama' },
+        { id: '7E-05', nis: '-', name: 'Moh. Khairul Bandangan' },
+        { id: '7E-06', nis: '-', name: 'Varelsky Whilian Basri' },
+        { id: '7E-07', nis: '-', name: 'Zaidan Safaraz Talha' },
+        { id: '7E-08', nis: '-', name: 'Reza Farhan Ibrahim' },
+        { id: '7E-09', nis: '-', name: 'Moh. Rehan Y' },
+        { id: '7E-10', nis: '-', name: 'Al Basyir Mantali' },
+        { id: '7E-11', nis: '-', name: 'Alif Ziyad Halunteki' },
+        { id: '7E-12', nis: '-', name: 'Adiba Azzahra Kamumu' },
+        { id: '7E-13', nis: '-', name: 'Adinda Fransiska Yusuf' },
+        { id: '7E-14', nis: '-', name: 'Hanifa Humaira Husa' },
+        { id: '7E-15', nis: '-', name: 'Hanna Inayah Rizal Djafar' },
+        { id: '7E-16', nis: '-', name: 'Hawaria Billa Yunus' },
+        { id: '7E-17', nis: '-', name: 'Maryam Sia' },
+        { id: '7E-18', nis: '-', name: 'Kayla Mikaila Mahari Moh.' },
+        { id: '7E-19', nis: '-', name: 'Sri Fahira Tomayahu' },
+        { id: '7E-20', nis: '-', name: 'Sri Safiani Abdullah' },
+        { id: '7E-21', nis: '-', name: 'Nafi Slakina Hakude' },
+        { id: '7E-22', nis: '-', name: 'Putri Sepmawati Abduraham' },
+        { id: '7E-23', nis: '-', name: 'Deswita Khumaira Usman' },
+        { id: '7E-24', nis: '-', name: 'Diva Naura Kai' },
+        { id: '7E-25', nis: '-', name: 'Dzakira Talita Z.A' },
+        { id: '7E-26', nis: '-', name: 'Naura Nazhifa Zakaria' },
+        { id: '7E-27', nis: '-', name: 'Naura Syakila Mamonto' }
+      ],
+      '7F': [
+        { id: '7F-01', nis: '1234501', name: 'Muhaimin Al Asqotullah' },
+        { id: '7F-02', nis: '1234502', name: 'Ahmad Nur Hidayat Koem' },
+        { id: '7F-03', nis: '-', name: 'Adnan Janujaz Laiya' },
+        { id: '7F-04', nis: '-', name: 'Ahmad Fauzan Gani' },
+        { id: '7F-05', nis: '-', name: 'Ihsan Fadil Bau' },
+        { id: '7F-06', nis: '-', name: 'Khairul Syabriady Matuwala' },
+        { id: '7F-07', nis: '-', name: 'M. Farlan Bakari' },
+        { id: '7F-08', nis: '-', name: 'Moh. Israjudin Djibran' },
+        { id: '7F-09', nis: '-', name: 'Muh. Nazrullah Djafar' },
+        { id: '7F-10', nis: '-', name: 'Alpais Abdullah' },
+        { id: '7F-11', nis: '-', name: 'Almira Lasoma' },
+        { id: '7F-12', nis: '-', name: 'Andi Tabila Aburera' },
+        { id: '7F-13', nis: '-', name: 'Atika Zahra Harun' },
+        { id: '7F-14', nis: '-', name: 'Nadin Bakhtiar' },
+        { id: '7F-15', nis: '-', name: 'Adresia Syaqyila Madu' },
+        { id: '7F-16', nis: '-', name: 'St. Khumairah Talalu' },
+        { id: '7F-17', nis: '-', name: 'Aldira Mutmainnah Kabula' },
+        { id: '7F-18', nis: '-', name: 'Jazira Fathiah Sadi' },
+        { id: '7F-19', nis: '-', name: 'Kesya Purnama Bilondatu' },
+        { id: '7F-20', nis: '-', name: 'Latifa Ainun Bora' },
+        { id: '7F-21', nis: '-', name: 'St Ayisah Tantu' },
+        { id: '7F-22', nis: '-', name: 'Syahqyila Maulidia Rahman' },
+        { id: '7F-23', nis: '-', name: 'Nur Ain Saefullah' },
+        { id: '7F-24', nis: '-', name: 'Nur Amiandra Husain' },
+        { id: '7F-25', nis: '-', name: 'Nur Syifa Hanapi' },
+        { id: '7F-26', nis: '-', name: 'Muh. Alfatan Kadir' }
+      ],
+      '7G': [
+        { id: '7G-01', nis: '1234501', name: 'Daffa Ibnu Hafizh Djabli' },
+        { id: '7G-02', nis: '1234502', name: 'Dzul Gian Ardhani Panto' },
+        { id: '7G-03', nis: '-', name: 'Muhammad Ihsan Al Fatih' },
+        { id: '7G-04', nis: '-', name: 'Muh. Ravista Gumohung' },
+        { id: '7G-05', nis: '-', name: 'Moh. Ali Ashari Karim' },
+        { id: '7G-06', nis: '-', name: 'Moh. Alim Abas' },
+        { id: '7G-07', nis: '-', name: 'Moh. Danial Akutu' },
+        { id: '7G-08', nis: '-', name: 'Moh. Fahril Tuli' },
+        { id: '7G-09', nis: '-', name: 'Moh. Rivai Dunggio' },
+        { id: '7G-10', nis: '-', name: 'Rizki Harunsnya Genti' },
+        { id: '7G-11', nis: '-', name: 'Mahardika Pratama Pomalingo' },
+        { id: '7G-12', nis: '-', name: 'Tria Ayla Kintanti Giola' },
+        { id: '7G-13', nis: '-', name: 'Zara Nadia Akhyar Habibie' },
+        { id: '7G-14', nis: '-', name: 'Zenab Pobi' },
+        { id: '7G-15', nis: '-', name: 'Zurayfa Aulia Putri Yusuf' },
+        { id: '7G-16', nis: '-', name: 'Rahmatia Ramadhani Usman' },
+        { id: '7G-17', nis: '-', name: 'Rapia Rendi Isa' },
+        { id: '7G-18', nis: '-', name: 'Rifka Ramadhani Bakari' },
+        { id: '7G-19', nis: '-', name: 'Aqilah Filzah Andri Kilo' },
+        { id: '7G-20', nis: '-', name: 'Aqillah Khairin Putri Luntaya' },
+        { id: '7G-21', nis: '-', name: 'Ashillah Namora Husain' },
+        { id: '7G-22', nis: '-', name: 'Aulia Kalapati' },
+        { id: '7G-23', nis: '-', name: 'Ayira Mustafa' },
+        { id: '7G-24', nis: '-', name: 'Farah Alya Abdul gani' },
+        { id: '7G-25', nis: '-', name: 'Fatimah Hasan' },
+        { id: '7G-26', nis: '-', name: 'Humaira Dali' },
+        { id: '7G-27', nis: '-', name: 'Aqifah Naila Antu' }
+      ]
+    };
+
+    function cloneDefaultDB() {
+      return JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            activeClass: CLASSES_LIST.includes(parsed.activeClass) ? parsed.activeClass : '7A',
+            kepalaNama: parsed.kepalaNama || '',
+            kepalaNip: parsed.kepalaNip || '',
+            pengawasNama: parsed.pengawasNama || '',
+            pengawasNip: parsed.pengawasNip || '',
+            qrPayload: parsed.qrPayload || '',
+            studentDB: parsed.studentDB || cloneDefaultDB(),
+            attendance: parsed.attendance || {},
+            grades: parsed.grades || {}
+          };
+        }
+      } catch (e) {}
+      return {
+        activeClass: '7A',
+        kepalaNama: '',
+        kepalaNip: '',
+        pengawasNama: '',
+        pengawasNip: '',
+        qrPayload: '',
+        studentDB: cloneDefaultDB(),
+        attendance: {},
+        grades: {}
+      };
+    }
+
+    let appState = loadState();
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    /* Kepala Madrasah & Pengawas Opsional */
+    function saveKepalaMadrasah() {
+      const nInput = document.getElementById('kepala-nama');
+      const nipInput = document.getElementById('kepala-nip');
+      const pnInput = document.getElementById('pengawas-nama');
+      const pnipInput = document.getElementById('pengawas-nip');
+
+      appState.kepalaNama = nInput ? nInput.value : (appState.kepalaNama || '');
+      appState.kepalaNip = nipInput ? nipInput.value : (appState.kepalaNip || '');
+      appState.pengawasNama = pnInput ? pnInput.value : (appState.pengawasNama || '');
+      appState.pengawasNip = pnipInput ? pnipInput.value : (appState.pengawasNip || '');
+      persistAll();
+      syncKepalaMadrasah();
+    }
+
+    function setTextIfExists(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function syncKepalaMadrasah() {
+      const nInput = document.getElementById('kepala-nama');
+      const nipInput = document.getElementById('kepala-nip');
+      const pnInput = document.getElementById('pengawas-nama');
+      const pnipInput = document.getElementById('pengawas-nip');
+
+      const kepalaNama = String(appState.kepalaNama || '');
+      const kepalaNip = String(appState.kepalaNip || '');
+      const pengawasNama = String(appState.pengawasNama || '');
+      const pengawasNip = String(appState.pengawasNip || '');
+
+      if (nInput && nInput.value !== kepalaNama) nInput.value = kepalaNama;
+      if (nipInput && nipInput.value !== kepalaNip) nipInput.value = kepalaNip;
+      if (pnInput && pnInput.value !== pengawasNama) pnInput.value = pengawasNama;
+      if (pnipInput && pnipInput.value !== pengawasNip) pnipInput.value = pengawasNip;
+
+      setTextIfExists('ttd-kepala-nama', kepalaNama.trim() || '[Nama Kepala Madrasah — Opsional]');
+      setTextIfExists('ttd-kepala-nip', kepalaNip.trim() ? 'NIP. ' + kepalaNip.trim() : 'NIP. [Opsional]');
+      setTextIfExists('ttd-pengawas-nama', pengawasNama.trim() || '[Nama Pengawas Madrasah — Opsional]');
+      setTextIfExists('ttd-pengawas-nip', pengawasNip.trim() ? 'NIP. ' + pengawasNip.trim() : 'NIP. [Opsional]');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* =========================================================
+       GENERATOR QR CODE (VERSION 1-L / 2-L — LANGSUNG BISA DI-SCAN)
+       ========================================================= */
+    const DEFAULT_QR_PAYLOAD = 'PERANGKAT BAHASA ARAB VII | MTsN 3 KAB. GORONTALO | GENAP 2026/2027 | GURU: ABDUL WARIS MOBONGGI, S.PD.I (NIP. 197609192005011003)';
+
+    function getQrPayload() {
+      return (appState.qrPayload && appState.qrPayload.trim()) ? appState.qrPayload.trim() : DEFAULT_QR_PAYLOAD;
+    }
+
+    const GF_EXP = new Uint8Array(512);
+    const GF_LOG = new Uint8Array(256);
+    (function initGF256() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    })();
+
+    function gfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return GF_EXP[(GF_LOG[a] + GF_LOG[b]) % 255];
+    }
+
+    function rsGeneratorPoly(ecLen) {
+      let poly = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const factor = GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], factor);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+
+    function computeECC(dataCodewords, ecLen) {
+      const gen = rsGeneratorPoly(ecLen);
+      const rem = new Array(ecLen).fill(0);
+      for (let i = 0; i < dataCodewords.length; i++) {
+        const factor = dataCodewords[i] ^ rem[0];
+        rem.shift();
+        rem.push(0);
+        for (let j = 0; j < ecLen; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+      return rem;
+    }
+
+    function buildQRMatrix(text) {
+      const bytes = new TextEncoder().encode(text);
+      let version = 1;
+      let totalDataCW = 19;
+      let ecLen = 7;
+      if (bytes.length > 17) {
+        version = 2;
+        totalDataCW = 34;
+        ecLen = 10;
+      }
+      const maxPayloadBytes = totalDataCW - 2;
+      const slicedBytes = bytes.length > maxPayloadBytes ? bytes.slice(0, maxPayloadBytes) : bytes;
+
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(0b0100, 4);
+      pushBits(slicedBytes.length, 8);
+      for (let i = 0; i < slicedBytes.length; i++) {
+        pushBits(slicedBytes[i], 8);
+      }
+
+      const maxBits = totalDataCW * 8;
+      const terminatorLen = Math.min(4, maxBits - bits.length);
+      pushBits(0, terminatorLen);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCW = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCW.push(b);
+      }
+      const padBytes = [0xec, 0x11];
+      let pIdx = 0;
+      while (dataCW.length < totalDataCW) {
+        dataCW.push(padBytes[pIdx % 2]);
+        pIdx++;
+      }
+
+      const eccCW = computeECC(dataCW, ecLen);
+      const fullCW = dataCW.concat(eccCW);
+      const finalBits = [];
+      for (let i = 0; i < fullCW.length; i++) {
+        for (let b = 7; b >= 0; b--) finalBits.push((fullCW[i] >> b) & 1);
+      }
+
+      const size = version === 1 ? 21 : 25;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const placeFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = inBox && (border || center) ? 1 : 0;
+            reserved[rr][cc] = true;
+          }
+        }
+      };
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      if (version === 2) {
+        const ar = 18;
+        const ac = 18;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const dist = Math.max(Math.abs(r), Math.abs(c));
+            matrix[ar + r][ac + c] = (dist === 2 || dist === 0) ? 1 : 0;
+            reserved[ar + r][ac + c] = true;
+          }
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!reserved[6][i]) {
+          matrix[6][i] = i % 2 === 0 ? 1 : 0;
+          reserved[6][i] = true;
+        }
+        if (!reserved[i][6]) {
+          matrix[i][6] = i % 2 === 0 ? 1 : 0;
+          reserved[i][6] = true;
+        }
+      }
+
+      matrix[size - 8][8] = 1;
+      reserved[size - 8][8] = true;
+
+      for (let i = 0; i < 9; i++) {
+        if (i < size) reserved[8][i] = true;
+        if (i < size) reserved[i][8] = true;
+      }
+      for (let i = 0; i < 8; i++) {
+        reserved[8][size - 1 - i] = true;
+        reserved[size - 1 - i][8] = true;
+      }
+
+      let bitPtr = 0;
+      let upward = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = upward ? (size - 1 - step) : step;
+          for (let offset = 0; offset <= 1; offset++) {
+            const c = col - offset;
+            if (!reserved[row][c]) {
+              const bit = bitPtr < finalBits.length ? finalBits[bitPtr] : 0;
+              matrix[row][c] = bit;
+              bitPtr++;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!reserved[r][c] && ((r + c) % 2 === 0)) {
+            matrix[r][c] ^= 1;
+          }
+        }
+      }
+
+      const fmtBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      for (let i = 0; i < 6; i++) matrix[i][8] = fmtBits[i];
+      matrix[7][8] = fmtBits[6];
+      matrix[8][8] = fmtBits[7];
+      matrix[8][7] = fmtBits[8];
+      for (let i = 9; i < 15; i++) matrix[8][14 - i] = fmtBits[i];
+
+      for (let i = 0; i < 8; i++) matrix[8][size - 8 + i] = fmtBits[i];
+      for (let i = 8; i < 15; i++) matrix[size - 15 + i][8] = fmtBits[i];
+
+      return { matrix, size };
+    }
+
+    function renderQRToCanvas(canvasId, payloadText) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const { matrix, size } = buildQRMatrix(payloadText);
+      const quietZone = 3;
+      const totalModules = size + quietZone * 2;
+      const scale = Math.max(2, Math.floor(Math.min(canvas.width, canvas.height) / totalModules));
+      const drawSize = totalModules * scale;
+      const offsetX = Math.floor((canvas.width - drawSize) / 2);
+      const offsetY = Math.floor((canvas.height - drawSize) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c] === 1) {
+            ctx.fillRect(
+              offsetX + (c + quietZone) * scale,
+              offsetY + (r + quietZone) * scale,
+              scale,
+              scale
+            );
+          }
+        }
+      }
+    }
+
+    function refreshAllQRCodes() {
+      const payload = getQrPayload();
+      renderQRToCanvas('header-qr-canvas', payload);
+      renderQRToCanvas('admin-qr-canvas', payload);
+      const capEl = document.getElementById('header-qr-caption');
+      const prevEl = document.getElementById('qr-payload-preview');
+      const inpEl = document.getElementById('qr-custom-input');
+      if (capEl) {
+        capEl.textContent = payload === DEFAULT_QR_PAYLOAD
+          ? 'QR Perangkat Arab VII • MTsN 3 Gorontalo'
+          : 'QR: ' + payload;
+      }
+      if (prevEl) prevEl.textContent = payload;
+      if (inpEl && document.activeElement !== inpEl && payload !== DEFAULT_QR_PAYLOAD) {
+        inpEl.value = payload;
+      }
+    }
+
+    function updateCustomQR() {
+      const inp = document.getElementById('qr-custom-input');
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) {
+        showToast('Masukkan link atau teks terlebih dahulu.');
+        return;
+      }
+      appState.qrPayload = val;
+      persistAll();
+      refreshAllQRCodes();
+      showToast('QR Code diperbarui dan siap di-scan.');
+    }
+
+    function resetDefaultQR() {
+      appState.qrPayload = '';
+      const inp = document.getElementById('qr-custom-input');
+      if (inp) inp.value = '';
+      persistAll();
+      refreshAllQRCodes();
+      showToast('QR Code dikembalikan ke identitas perangkat.');
+    }
+
+    function filterPromesTheme(mode, btn) {
+      const rows = document.querySelectorAll('#promes-theme-tbody tr');
+      rows.forEach(row => {
+        const rowTheme = row.getAttribute('data-theme');
+        if (mode === 'ALL' || rowTheme === mode) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.theme-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function switchModulTheme(themeKey, btn) {
+      const b1 = document.getElementById('modul-tema1-block');
+      const b2 = document.getElementById('modul-tema2-block');
+      if (b1) b1.style.display = themeKey === 'TEMA1' ? 'block' : 'none';
+      if (b2) b2.style.display = themeKey === 'TEMA2' ? 'block' : 'none';
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.theme-filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* Audio Istima' TTS */
+    function speakArabicScript() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung suara TTS.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const text = 'مَدْرَسَتِي جَمِيلَةٌ. هَذِهِ مَدْرَسَتِي فِي الْغُورُونْتَالُو. فِي الْمَدْرَسَةِ فَصْلٌ، وَمَكْتَبَةٌ، وَمَلْعَبٌ، وَمَسْجِدٌ، وَمَقْصِفٌ، وَدَوْرَةُ الْمِيَاهِ. فِي الْحَقِيبَةِ قَلَمٌ، وَكِتَابٌ، وَدَفْتَرٌ، وَمِسْطَرَةٌ، وَمِمْحَاةٌ.';
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ar-SA';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+      showToast('Memutar audio Istima...');
+    }
+
+    function stopArabicScript() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    /* Data & Perhitungan Nilai */
+    function ensureClassData(cls) {
+      if (!appState.attendance[cls]) appState.attendance[cls] = {};
+      if (!appState.grades[cls]) appState.grades[cls] = {};
+      (appState.studentDB[cls] || []).forEach((st, idx) => {
+        if (!appState.attendance[cls][st.id]) {
+          appState.attendance[cls][st.id] = { status: 'H', note: '' };
+        }
+        if (!appState.grades[cls][st.id]) {
+          appState.grades[cls][st.id] = {
+            attitude: idx % 3 === 0 ? 'Membudaya' : 'Berkembang',
+            process: '',
+            knowledge: '',
+            skill: '',
+            maharah: {
+              simai_tulis: '',
+              simai_gambar: '',
+              qiraah_lisan: '',
+              qiraah_paham: '',
+              hiwar_sapa: '',
+              hiwar_kata: '',
+              kitabah_salin: '',
+              kitabah_tulis: ''
+            }
+          };
+        } else {
+          if (appState.grades[cls][st.id].process === undefined) appState.grades[cls][st.id].process = '';
+          if (!appState.grades[cls][st.id].maharah) {
+            appState.grades[cls][st.id].maharah = {
+              simai_tulis: '', simai_gambar: '',
+              qiraah_lisan: '', qiraah_paham: '',
+              hiwar_sapa: '', hiwar_kata: '',
+              kitabah_salin: '', kitabah_tulis: ''
+            };
+          }
+        }
+      });
+    }
+
+    function calcMeanFromValues(rawVals) {
+      const nums = rawVals
+        .map(v => (v === '' || v === null || v === undefined ? NaN : Number(v)))
+        .filter(n => !Number.isNaN(n) && isFinite(n));
+      if (!nums.length) return null;
+      return nums.reduce((acc, cur) => acc + cur, 0) / nums.length;
+    }
+
+    function formatMean(num) {
+      if (num === null || num === undefined || Number.isNaN(num)) return '-';
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
+    function getMaharahSubMeans(g) {
+      const m = (g && g.maharah) || {};
+      const simai = calcMeanFromValues([m.simai_tulis, m.simai_gambar]);
+      const qiraah = calcMeanFromValues([m.qiraah_lisan, m.qiraah_paham]);
+      const hiwar = calcMeanFromValues([m.hiwar_sapa, m.hiwar_kata]);
+      const kitabah = calcMeanFromValues([m.kitabah_salin, m.kitabah_tulis]);
+      const maharahAvg = calcMeanFromValues([simai, qiraah, hiwar, kitabah]);
+      const cogAvg = calcMeanFromValues([simai, qiraah]);
+      const skillAvg = calcMeanFromValues([hiwar, kitabah]);
+      return { simai, qiraah, hiwar, kitabah, maharahAvg, cogAvg, skillAvg };
+    }
+
+    function autoPopulateKnowledgeAndSkill(g, forceOverwrite) {
+      if (!g || typeof g !== 'object') return false;
+      const sub = getMaharahSubMeans(g);
+      let changed = false;
+
+      if (sub.cogAvg !== null && !Number.isNaN(sub.cogAvg)) {
+        const cogVal = Math.round(sub.cogAvg);
+        if (forceOverwrite || g.knowledge === '' || g.knowledge === null || g.knowledge === undefined) {
+          if (String(g.knowledge) !== String(cogVal)) {
+            g.knowledge = String(cogVal);
+            changed = true;
+          }
+        }
+      }
+
+      if (sub.skillAvg !== null && !Number.isNaN(sub.skillAvg)) {
+        const skillVal = Math.round(sub.skillAvg);
+        if (forceOverwrite || g.skill === '' || g.skill === null || g.skill === undefined) {
+          if (String(g.skill) !== String(skillVal)) {
+            g.skill = String(skillVal);
+            changed = true;
+          }
+        }
+      }
+
+      return changed;
+    }
+
+    function syncKnowledgeSkillFromMaharah(showNotify) {
+      const cls = appState.activeClass;
+      ensureClassData(cls);
+      let updatedCount = 0;
+      (appState.studentDB[cls] || []).forEach(st => {
+        if (autoPopulateKnowledgeAndSkill(appState.grades[cls][st.id], true)) {
+          updatedCount++;
+        }
+      });
+      persistAll();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+      if (showNotify) {
+        showToast(updatedCount > 0
+          ? 'Pengetahuan & Keterampilan diperbarui untuk ' + updatedCount + ' siswa Kelas ' + cls + '.'
+          : 'Belum ada nilai maharah baru untuk disinkronkan di Kelas ' + cls + '.');
+      }
+    }
+
+    function computeAverageScore(g) {
+      if (!g || typeof g !== 'object') return '-';
+      const { maharahAvg } = getMaharahSubMeans(g);
+      const mean = calcMeanFromValues([g.process, g.knowledge, g.skill, maharahAvg]);
+      return formatMean(mean);
+    }
+
+    CLASSES_LIST.forEach(ensureClassData);
+
+    function syncClassSelectors() {
+      const aSel = document.getElementById('kelas-select-attendance');
+      const gSel = document.getElementById('kelas-select-gradebook');
+      const aLbl = document.getElementById('att-class-label');
+      const gLbl = document.getElementById('grade-class-label');
+      const mLbl = document.getElementById('maharah-class-label');
+      if (aSel) aSel.value = appState.activeClass;
+      if (gSel) gSel.value = appState.activeClass;
+      if (aLbl) aLbl.textContent = 'VII-' + appState.activeClass.slice(1);
+      if (gLbl) gLbl.textContent = 'Kelas ' + appState.activeClass;
+      if (mLbl) mLbl.textContent = 'Kelas ' + appState.activeClass;
+    }
+
+    function changeActiveClass(newClass) {
+      if (!CLASSES_LIST.includes(newClass)) return;
+      appState.activeClass = newClass;
+      ensureClassData(newClass);
+      persistAll();
+      syncClassSelectors();
+      renderAttendanceTable();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+      showToast('Menampilkan Kelas ' + newClass);
+    }
+
+    /* Render Absensi */
+    function renderAttendanceTable() {
+      const tbody = document.getElementById('attendance-tbody');
+      if (!tbody) return;
+      const cls = appState.activeClass;
+      ensureClassData(cls);
+      const list = appState.studentDB[cls] || [];
+
+      tbody.innerHTML = list.map((st, idx) => {
+        const rec = appState.attendance[cls][st.id] || { status: 'H', note: '' };
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(st.nis)}</td>
+            <td><strong>${escapeHtml(st.name)}</strong></td>
+            <td>
+              <select onchange="updateAttendance('${cls}','${st.id}','status',this.value)">
+                <option value="H" ${rec.status === 'H' ? 'selected' : ''}>H (Hadir)</option>
+                <option value="I" ${rec.status === 'I' ? 'selected' : ''}>I (Izin)</option>
+                <option value="S" ${rec.status === 'S' ? 'selected' : ''}>S (Sakit)</option>
+                <option value="A" ${rec.status === 'A' ? 'selected' : ''}>A (Alpa)</option>
+              </select>
+            </td>
+            <td>
+              <input type="text" style="width:100%;" value="${escapeHtml(rec.note)}" onchange="updateAttendance('${cls}','${st.id}','note',this.value)" placeholder="Catatan..." />
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateAttendance(cls, studentId, field, value) {
+      ensureClassData(cls);
+      appState.attendance[cls][studentId][field] = value;
+      persistAll();
+    }
+
+    function resetAttendanceCurrentClass() {
+      const cls = appState.activeClass;
+      (appState.studentDB[cls] || []).forEach(st => {
+        appState.attendance[cls][st.id] = { status: 'H', note: '' };
+      });
+      persistAll();
+      renderAttendanceTable();
+      showToast('Daftar hadir Kelas ' + cls + ' diatur Hadir semua.');
+    }
+
+    /* Render Buku Nilai Utama */
+    function renderGradebookTable() {
+      const tbody = document.getElementById('gradebook-tbody');
+      if (!tbody) return;
+      const cls = appState.activeClass;
+      ensureClassData(cls);
+      syncClassSelectors();
+      const list = appState.studentDB[cls] || [];
+
+      tbody.innerHTML = list.map((st, idx) => {
+        const g = appState.grades[cls][st.id];
+        const avgText = computeAverageScore(g);
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(st.name)}</strong></td>
+            <td>
+              <select onchange="updateGrade('${cls}','${st.id}','attitude',this.value)">
+                <option value="Membudaya" ${g.attitude === 'Membudaya' ? 'selected' : ''}>Membudaya</option>
+                <option value="Berkembang" ${g.attitude === 'Berkembang' ? 'selected' : ''}>Berkembang</option>
+                <option value="Mulai Berkembang" ${g.attitude === 'Mulai Berkembang' ? 'selected' : ''}>Mulai Berkembang</option>
+                <option value="Belum Terlihat" ${g.attitude === 'Belum Terlihat' ? 'selected' : ''}>Belum Terlihat</option>
+              </select>
+            </td>
+            <td><input type="number" min="0" max="100" style="width:82px;" value="${escapeHtml(g.process)}" onchange="updateGrade('${cls}','${st.id}','process',this.value)" placeholder="0-100" /></td>
+            <td><input type="number" min="0" max="100" style="width:82px;" value="${escapeHtml(g.knowledge)}" onchange="updateGrade('${cls}','${st.id}','knowledge',this.value)" placeholder="0-100" /></td>
+            <td><input type="number" min="0" max="100" style="width:82px;" value="${escapeHtml(g.skill)}" onchange="updateGrade('${cls}','${st.id}','skill',this.value)" placeholder="0-100" /></td>
+            <td id="avg-${escapeHtml(st.id)}" style="text-align:center; font-weight:800; color:#065f46;">${escapeHtml(avgText)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* Render Buku Nilai Maharah Gaya Excel */
+    function renderMaharahGradebookTable() {
+      const tbody = document.getElementById('maharah-gradebook-tbody');
+      if (!tbody) return;
+      const cls = appState.activeClass;
+      ensureClassData(cls);
+      const list = appState.studentDB[cls] || [];
+
+      const cellStyle = 'border:1px solid #cbd5e1; padding:4px; text-align:center; vertical-align:middle;';
+      const inputStyle = 'width:62px; padding:4px 3px; text-align:center; border:1px solid #cbd5e1; border-radius:4px; font-size:12px;';
+
+      tbody.innerHTML = list.map((st, idx) => {
+        const g = appState.grades[cls][st.id];
+        const m = g.maharah || {};
+        const sub = getMaharahSubMeans(g);
+        const totalAvg = computeAverageScore(g);
+        const rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+        return `
+          <tr style="background:${rowBg};">
+            <td style="${cellStyle} font-weight:600; background:#f8fafc;">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1; padding:5px 10px; text-align:left;"><strong>${escapeHtml(st.name)}</strong></td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.simai_tulis)}" onchange="updateMaharahGrade('${cls}','${st.id}','simai_tulis',this.value)" placeholder="0-100" /></td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.simai_gambar)}" onchange="updateMaharahGrade('${cls}','${st.id}','simai_gambar',this.value)" placeholder="0-100" /></td>
+            <td id="mavg-simai-${escapeHtml(st.id)}" style="${cellStyle} font-weight:700; background:#ecfdf5; color:#065f46;">${escapeHtml(formatMean(sub.simai))}</td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.qiraah_lisan)}" onchange="updateMaharahGrade('${cls}','${st.id}','qiraah_lisan',this.value)" placeholder="0-100" /></td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.qiraah_paham)}" onchange="updateMaharahGrade('${cls}','${st.id}','qiraah_paham',this.value)" placeholder="0-100" /></td>
+            <td id="mavg-qiraah-${escapeHtml(st.id)}" style="${cellStyle} font-weight:700; background:#ecfdf5; color:#065f46;">${escapeHtml(formatMean(sub.qiraah))}</td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.hiwar_sapa)}" onchange="updateMaharahGrade('${cls}','${st.id}','hiwar_sapa',this.value)" placeholder="0-100" /></td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.hiwar_kata)}" onchange="updateMaharahGrade('${cls}','${st.id}','hiwar_kata',this.value)" placeholder="0-100" /></td>
+            <td id="mavg-hiwar-${escapeHtml(st.id)}" style="${cellStyle} font-weight:700; background:#ecfdf5; color:#065f46;">${escapeHtml(formatMean(sub.hiwar))}</td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.kitabah_salin)}" onchange="updateMaharahGrade('${cls}','${st.id}','kitabah_salin',this.value)" placeholder="0-100" /></td>
+            <td style="${cellStyle}"><input type="number" min="0" max="100" style="${inputStyle}" value="${escapeHtml(m.kitabah_tulis)}" onchange="updateMaharahGrade('${cls}','${st.id}','kitabah_tulis',this.value)" placeholder="0-100" /></td>
+            <td id="mavg-kitabah-${escapeHtml(st.id)}" style="${cellStyle} font-weight:700; background:#ecfdf5; color:#065f46;">${escapeHtml(formatMean(sub.kitabah))}</td>
+            <td id="mtotal-${escapeHtml(st.id)}" style="${cellStyle} font-weight:800; color:#064e3b; background:#d1fae5;">${escapeHtml(totalAvg)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateGrade(cls, studentId, field, value) {
+      ensureClassData(cls);
+      appState.grades[cls][studentId][field] = value;
+      persistAll();
+      const avgText = computeAverageScore(appState.grades[cls][studentId]);
+      const avgCell = document.getElementById('avg-' + studentId);
+      if (avgCell) avgCell.textContent = avgText;
+      const mTotalCell = document.getElementById('mtotal-' + studentId);
+      if (mTotalCell) mTotalCell.textContent = avgText;
+    }
+
+    function updateMaharahGrade(cls, studentId, subField, value) {
+      ensureClassData(cls);
+      appState.grades[cls][studentId].maharah[subField] = value;
+      autoPopulateKnowledgeAndSkill(appState.grades[cls][studentId], false);
+      persistAll();
+
+      const g = appState.grades[cls][studentId];
+      const sub = getMaharahSubMeans(g);
+      const avgText = computeAverageScore(g);
+
+      const sCell = document.getElementById('mavg-simai-' + studentId);
+      const qCell = document.getElementById('mavg-qiraah-' + studentId);
+      const hCell = document.getElementById('mavg-hiwar-' + studentId);
+      const kCell = document.getElementById('mavg-kitabah-' + studentId);
+      const tCell = document.getElementById('mtotal-' + studentId);
+      const mainAvgCell = document.getElementById('avg-' + studentId);
+
+      if (sCell) sCell.textContent = formatMean(sub.simai);
+      if (qCell) qCell.textContent = formatMean(sub.qiraah);
+      if (hCell) hCell.textContent = formatMean(sub.hiwar);
+      if (kCell) kCell.textContent = formatMean(sub.kitabah);
+      if (tCell) tCell.textContent = avgText;
+      if (mainAvgCell) mainAvgCell.textContent = avgText;
+      renderGradebookTable();
+    }
+
+    /* Database Siswa CRUD */
+    function renderStudentDatabaseTable() {
+      const tbody = document.getElementById('student-db-tbody');
+      if (!tbody) return;
+      const filterCls = document.getElementById('db-filter-class').value;
+      const keyword = (document.getElementById('db-search-input').value || '').trim().toLowerCase();
+
+      let totalAll = 0;
+      const rows = [];
+
+      CLASSES_LIST.forEach(cls => {
+        const list = appState.studentDB[cls] || [];
+        totalAll += list.length;
+        if (filterCls !== 'ALL' && filterCls !== cls) return;
+        list.forEach(st => {
+          if (keyword && !st.name.toLowerCase().includes(keyword) && !String(st.nis).toLowerCase().includes(keyword)) return;
+          rows.push({ cls, ...st });
+        });
+      });
+
+      const totalEl = document.getElementById('db-total-count');
+      if (totalEl) totalEl.textContent = totalAll + ' Siswa (7A–7G)';
+
+      tbody.innerHTML = rows.map((st, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><span class="badge">${escapeHtml(st.cls)}</span></td>
+          <td>${escapeHtml(st.nis)}</td>
+          <td><strong>${escapeHtml(st.name)}</strong></td>
+          <td>
+            <button type="button" class="btn" onclick="startEditStudent('${st.cls}','${st.id}')">Edit</button>
+            <button type="button" class="btn btn-danger" onclick="deleteStudent('${st.cls}','${st.id}')">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveStudentForm() {
+      const editId = document.getElementById('edit-student-id').value;
+      const cls = document.getElementById('form-student-class').value;
+      const nis = document.getElementById('form-student-nis').value.trim() || '-';
+      const name = document.getElementById('form-student-name').value.trim();
+      if (!name) {
+        showToast('Masukkan nama lengkap peserta didik.');
+        return;
+      }
+
+      if (editId) {
+        CLASSES_LIST.forEach(c => {
+          appState.studentDB[c] = (appState.studentDB[c] || []).filter(s => s.id !== editId);
+        });
+        appState.studentDB[cls].push({ id: editId, nis, name });
+        showToast('Data siswa diperbarui.');
+      } else {
+        const newId = cls + '-' + Date.now().toString().slice(-5);
+        appState.studentDB[cls].push({ id: newId, nis, name });
+        showToast('Siswa baru ditambahkan ke Kelas ' + cls + '.');
+      }
+
+      ensureClassData(cls);
+      persistAll();
+      cancelEditStudent();
+      renderStudentDatabaseTable();
+      renderAttendanceTable();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+    }
+
+    function startEditStudent(cls, id) {
+      const st = (appState.studentDB[cls] || []).find(s => s.id === id);
+      if (!st) return;
+      document.getElementById('edit-student-id').value = st.id;
+      document.getElementById('form-student-class').value = cls;
+      document.getElementById('form-student-nis').value = st.nis === '-' ? '' : st.nis;
+      document.getElementById('form-student-name').value = st.name;
+      showToast('Mode edit aktif untuk ' + st.name);
+    }
+
+    function cancelEditStudent() {
+      document.getElementById('edit-student-id').value = '';
+      document.getElementById('form-student-nis').value = '';
+      document.getElementById('form-student-name').value = '';
+    }
+
+    function deleteStudent(cls, id) {
+      appState.studentDB[cls] = (appState.studentDB[cls] || []).filter(s => s.id !== id);
+      persistAll();
+      cancelEditStudent();
+      renderStudentDatabaseTable();
+      renderAttendanceTable();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+      showToast('Data siswa dihapus.');
+    }
+
+    function exportStudentDatabaseJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState.studentDB, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', 'database_siswa_kelas7_mtsn3_gorontalo.json');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Database siswa diekspor ke JSON.');
+    }
+
+    function resetStudentDatabaseDefault() {
+      appState.studentDB = cloneDefaultDB();
+      CLASSES_LIST.forEach(ensureClassData);
+      persistAll();
+      cancelEditStudent();
+      renderStudentDatabaseTable();
+      renderAttendanceTable();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+      populateQuizStudents();
+      showToast('Database siswa 7A–7G dikembalikan ke data awal.');
+    }
+
+    /* =========================================================
+       PORTAL LATIHAN / UH SISWA (SOAL ACAK + AUTO REKAP NILAI)
+       ========================================================= */
+    const QUIZ_BANK = {
+      UH1: {
+        title: "UH 1 — Sima'i (Menyimak & Mufradat Dasar)",
+        maharahField: 'simai_gambar',
+        maharahLabel: "1. Sima'i (Mencocokkan Gambar / Makna)",
+        questions: [
+          {
+            q: 'Apa arti dari kosakata <span class="arabic-inline">الْمَدْرَسَةُ</span>?',
+            options: ['Sekolah', 'Rumah Sakit', 'Pasar', 'Terminal'],
+            answer: 'Sekolah'
+          },
+          {
+            q: 'Kosakata <span class="arabic-inline">الْمَكْتَبَةُ</span> menunjukkan ruangan tempat membaca buku, yaitu...',
+            options: ['Perpustakaan', 'Kantin', 'Lapangan', 'Toilet'],
+            answer: 'Perpustakaan'
+          },
+          {
+            q: 'Alat tulis yang disebut <span class="arabic-inline">الْقَلَمُ</span> dalam bahasa Indonesia adalah...',
+            options: ['Pena / Pulpen', 'Penggaris', 'Penghapus', 'Tas Sekolah'],
+            answer: 'Pena / Pulpen'
+          },
+          {
+            q: 'Benda yang dipakai siswa untuk membawa buku ke sekolah adalah <span class="arabic-inline">الْحَقِيبَةُ</span>, artinya...',
+            options: ['Tas', 'Meja', 'Kursi', 'Papan Tulis'],
+            answer: 'Tas'
+          },
+          {
+            q: 'Kata <span class="arabic-inline">الْمَلْعَبُ</span> artinya adalah...',
+            options: ['Lapangan', 'Ruang Kelas', 'Masjid', 'Kantor'],
+            answer: 'Lapangan'
+          }
+        ]
+      },
+      UH2: {
+        title: "UH 2 — Qira'ah (Membaca & Memahami Teks Sederhana)",
+        maharahField: 'qiraah_paham',
+        maharahLabel: "2. Qira'ah (Fahmu 'Ala Maqro')",
+        questions: [
+          {
+            q: 'Apa arti kalimat <span class="arabic-inline">مَدْرَسَتِي نَظِيفَةٌ وَجَمِيلَةٌ</span>?',
+            options: ['Sekolahku bersih dan indah', 'Sekolahku jauh dari rumah', 'Kelasku besar dan ramai', 'Bukuku baru dan tebal'],
+            answer: 'Sekolahku bersih dan indah'
+          },
+          {
+            q: 'Kalimat <span class="arabic-inline">هَذَا فَصْلٌ وَاسِعٌ</span> berarti...',
+            options: ['Ini kelas yang luas', 'Ini perpustakaan yang rapi', 'Ini kantin yang bersih', 'Ini masjid yang besar'],
+            answer: 'Ini kelas yang luas'
+          },
+          {
+            q: 'Dalam bacaan: <span class="arabic-inline">فِي الْحَقِيبَةِ قَلَمٌ وَكِتَابٌ</span>. Benda apa saja yang ada di dalam tas?',
+            options: ['Pena dan buku', 'Penggaris dan penghapus', 'Meja dan kursi', 'Tas dan sepatu'],
+            answer: 'Pena dan buku'
+          },
+          {
+            q: 'Tempat umat Islam melaksanakan shalat di sekolah disebut...',
+            options: ['<span class="arabic-inline">الْمَسْجِدُ</span>', '<span class="arabic-inline">الْمَقْصِفُ</span>', '<span class="arabic-inline">الْمَلْعَبُ</span>', '<span class="arabic-inline">الْفَصْلُ</span>'],
+            answer: '<span class="arabic-inline">الْمَسْجِدُ</span>'
+          },
+          {
+            q: 'Jika di meja ada 2 <span class="arabic-inline">قَلَمٌ</span> dan 3 <span class="arabic-inline">كِتَابٌ</span>, berapa jumlah seluruh alat tulis tersebut?',
+            options: ['5 alat tulis', '4 alat tulis', '6 alat tulis', '3 alat tulis'],
+            answer: '5 alat tulis'
+          }
+        ]
+      },
+      UH3: {
+        title: 'UH 3 — Hiwar (Percakapan & Sapaan Sehari-hari)',
+        maharahField: 'hiwar_sapa',
+        maharahLabel: '3. Hiwar (Menyapa & Menjawab)',
+        questions: [
+          {
+            q: 'Jika teman menyapa <span class="arabic-inline">صَبَاحُ الْخَيْرِ</span> (Selamat pagi), jawaban yang tepat adalah...',
+            options: ['<span class="arabic-inline">صَبَاحُ النُّورِ</span>', '<span class="arabic-inline">مَسَاءُ الْخَيْرِ</span>', '<span class="arabic-inline">إِلَى اللِّقَاءِ</span>', '<span class="arabic-inline">شُكْرًا جَزِيلًا</span>'],
+            answer: '<span class="arabic-inline">صَبَاحُ النُّورِ</span>'
+          },
+          {
+            q: 'Pertanyaan <span class="arabic-inline">مَا هَذَا؟</span> digunakan untuk menanyakan...',
+            options: ['Apa ini?', 'Siapa namamu?', 'Di mana rumahmu?', 'Berapa umurmu?'],
+            answer: 'Apa ini?'
+          },
+          {
+            q: 'Jawaban yang sesuai untuk pertanyaan <span class="arabic-inline">مَا هَذَا؟</span> sambil menunjuk penggaris adalah...',
+            options: ['<span class="arabic-inline">هَذِهِ مِسْطَرَةٌ</span>', '<span class="arabic-inline">هَذَا مَلْعَبٌ</span>', '<span class="arabic-inline">هَذَا مَسْجِدٌ</span>', '<span class="arabic-inline">هَذِهِ مَدْرَسَةٌ</span>'],
+            answer: '<span class="arabic-inline">هَذِهِ مِسْطَرَةٌ</span>'
+          },
+          {
+            q: 'Ungkapan terima kasih dalam bahasa Arab setelah dipinjami penghapus adalah...',
+            options: ['<span class="arabic-inline">شُكْرًا</span>', '<span class="arabic-inline">عَفْوًا</span>', '<span class="arabic-inline">أَهْلًا وَسَهْلًا</span>', '<span class="arabic-inline">مَعَ السَّلَامَةِ</span>'],
+            answer: '<span class="arabic-inline">شُكْرًا</span>'
+          },
+          {
+            q: 'Jika guru bertanya <span class="arabic-inline">كَيْفَ حَالُكَ؟</span> (Apa kabarmu?), jawaban santun siswa adalah...',
+            options: ['<span class="arabic-inline">بِخَيْرٍ، الْحَمْدُ لِلَّهِ</span>', '<span class="arabic-inline">اسْمِي أَحْمَدُ</span>', '<span class="arabic-inline">فِي الْفَصْلِ</span>', '<span class="arabic-inline">هَذَا دَفْتَرٌ</span>'],
+            answer: '<span class="arabic-inline">بِخَيْرٍ، الْحَمْدُ لِلَّهِ</span>'
+          }
+        ]
+      },
+      UH4: {
+        title: 'UH 4 — Kitabah (Menulis & Menyusun Kosakata)',
+        maharahField: 'kitabah_tulis',
+        maharahLabel: '4. Kitabah (Menulis Kata Sederhana)',
+        questions: [
+          {
+            q: 'Penulisan bahasa Arab yang tepat untuk kata <strong>Buku Tulis</strong> adalah...',
+            options: ['<span class="arabic-inline">الدَّفْتَرُ</span>', '<span class="arabic-inline">الْقَلَمُ</span>', '<span class="arabic-inline">الْمَلْعَبُ</span>', '<span class="arabic-inline">الْمَقْصِفُ</span>'],
+            answer: '<span class="arabic-inline">الدَّفْتَرُ</span>'
+          },
+          {
+            q: 'Penulisan bahasa Arab yang benar untuk kata <strong>Penghapus</strong> adalah...',
+            options: ['<span class="arabic-inline">الْمِمْحَاةُ</span>', '<span class="arabic-inline">الْمِسْطَرَةُ</span>', '<span class="arabic-inline">الْحَقِيبَةُ</span>', '<span class="arabic-inline">الْمَكْتَبَةُ</span>'],
+            answer: '<span class="arabic-inline">الْمِمْحَاةُ</span>'
+          },
+          {
+            q: 'Susunan kalimat yang benar dari kata acak <span class="arabic-inline">جَمِيلَةٌ — مَدْرَسَتِي</span> adalah...',
+            options: ['<span class="arabic-inline">مَدْرَسَتِي جَمِيلَةٌ</span>', '<span class="arabic-inline">جَمِيلَةٌ مَدْرَسَتِي</span>', '<span class="arabic-inline">مَدْرَسَتِي قَلَمٌ</span>', '<span class="arabic-inline">فَصْلٌ جَمِيلَةٌ</span>'],
+            answer: '<span class="arabic-inline">مَدْرَسَتِي جَمِيلَةٌ</span>'
+          },
+          {
+            q: 'Huruf pertama pada kata <span class="arabic-inline">كِتَابٌ</span> adalah huruf...',
+            options: ['Kaf (<span class="arabic-inline">ك</span>)', 'Qaf (<span class="arabic-inline">ق</span>)', 'Sin (<span class="arabic-inline">س</span>)', 'Syin (<span class="arabic-inline">ش</span>)'],
+            answer: 'Kaf (<span class="arabic-inline">ك</span>)'
+          },
+          {
+            q: 'Langkah pertama dalam algoritma merawat buku sebelum membacanya adalah...',
+            options: ['Mencuci tangan agar bersih', 'Melipat halaman buku', 'Mencoret sampul buku', 'Menaruh buku di lantai'],
+            answer: 'Mencuci tangan agar bersih'
+          }
+        ]
+      }
+    };
+
+    let activeQuizSession = null;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function populateQuizStudents() {
+      const clsSel = document.getElementById('quiz-class-select');
+      const stSel = document.getElementById('quiz-student-select');
+      if (!clsSel || !stSel) return;
+      const cls = clsSel.value;
+      const list = appState.studentDB[cls] || [];
+      stSel.innerHTML = list.map((st, idx) =>
+        `<option value="${escapeHtml(st.id)}">${idx + 1}. ${escapeHtml(st.name)}</option>`
+      ).join('');
+    }
+
+    function startRandomizedQuiz() {
+      const cls = document.getElementById('quiz-class-select').value;
+      const studentId = document.getElementById('quiz-student-select').value;
+      const uhKey = document.getElementById('quiz-uh-select').value;
+      const student = (appState.studentDB[cls] || []).find(s => s.id === studentId);
+      const bank = QUIZ_BANK[uhKey];
+
+      if (!student || !bank) {
+        showToast('Pilih kelas dan nama siswa terlebih dahulu.');
+        return;
+      }
+
+      const randomizedQuestions = shuffleArray(bank.questions).map((item, idx) => ({
+        index: idx,
+        q: item.q,
+        answer: item.answer,
+        options: shuffleArray(item.options)
+      }));
+
+      activeQuizSession = {
+        cls,
+        studentId: student.id,
+        studentName: student.name,
+        uhKey,
+        title: bank.title,
+        maharahField: bank.maharahField,
+        maharahLabel: bank.maharahLabel,
+        questions: randomizedQuestions
+      };
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const workspace = document.getElementById('quiz-workspace');
+      workspace.innerHTML = `
+        <div class="callout" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>Peserta Didik:</strong> ${escapeHtml(student.name)} (Kelas ${escapeHtml(cls)})<br />
+            <strong>Paket Soal:</strong> ${escapeHtml(bank.title)}
+          </div>
+          <span class="badge">Urutan Soal &amp; Opsi Diacak Otomatis</span>
+        </div>
+        <div id="quiz-questions-list">
+          ${randomizedQuestions.map((qItem, qIdx) => `
+            <div class="mini-box" style="margin-bottom:10px;">
+              <div style="font-weight:700; margin-bottom:8px;">${qIdx + 1}. ${qItem.q}</div>
+              <div style="display:grid; gap:6px;">
+                ${qItem.options.map((opt, oIdx) => `
+                  <label style="display:flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid #cbd5e1; border-radius:7px; background:#ffffff; cursor:pointer;">
+                    <input type="radio" name="q_opt_${qIdx}" value="${escapeHtml(opt)}" />
+                    <strong>${letters[oIdx]}.</strong> <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-primary" onclick="submitRandomizedQuiz()">Kirim Jawaban &amp; Simpan Nilai ke Buku Nilai</button>
+          <button type="button" class="btn" onclick="startRandomizedQuiz()">Acak Ulang Soal</button>
+        </div>
+      `;
+      showToast('Soal acak siap dikerjakan oleh ' + student.name);
+    }
+
+    function submitRandomizedQuiz() {
+      if (!activeQuizSession) return;
+      const { cls, studentId, studentName, title, maharahField, maharahLabel, questions } = activeQuizSession;
+
+      let correctCount = 0;
+      let unanswered = 0;
+
+      questions.forEach((qItem, qIdx) => {
+        const chosen = document.querySelector(`input[name="q_opt_${qIdx}"]:checked`);
+        if (!chosen) {
+          unanswered++;
+          return;
+        }
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = qItem.answer;
+        const normalizedAnswer = tempDiv.textContent.trim();
+
+        const chosenDiv = document.createElement('div');
+        chosenDiv.innerHTML = chosen.value;
+        const normalizedChosen = chosenDiv.textContent.trim();
+
+        if (normalizedChosen === normalizedAnswer) {
+          correctCount++;
+        }
+      });
+
+      if (unanswered > 0) {
+        showToast('Masih ada ' + unanswered + ' soal yang belum dijawab.');
+        return;
+      }
+
+      const score = Math.round((correctCount / questions.length) * 100);
+
+      ensureClassData(cls);
+      appState.grades[cls][studentId].maharah[maharahField] = String(score);
+      if (appState.grades[cls][studentId].process === '') {
+        appState.grades[cls][studentId].process = String(score);
+      }
+      autoPopulateKnowledgeAndSkill(appState.grades[cls][studentId], false);
+      persistAll();
+
+      if (appState.activeClass !== cls) {
+        appState.activeClass = cls;
+        syncClassSelectors();
+      }
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+
+      const workspace = document.getElementById('quiz-workspace');
+      workspace.innerHTML = `
+        <div class="callout" style="border-left-width:6px;">
+          <h3 style="margin:0 0 6px 0; color:#065f46;">Hasil Latihan / UH Berhasil Disimpan!</h3>
+          <p style="margin:0 0 8px 0;">
+            <strong>Nama Siswa:</strong> ${escapeHtml(studentName)} (Kelas ${escapeHtml(cls)})<br />
+            <strong>Paket:</strong> ${escapeHtml(title)}<br />
+            <strong>Jawaban Benar:</strong> ${correctCount} dari ${questions.length} soal<br />
+            <strong>Skor Akhir:</strong> <span style="font-size:1.25rem; font-weight:800; color:#065f46;">${score}</span> (Otomatis masuk ke kolom <em>${escapeHtml(maharahLabel)}</em> di Tab 6)
+          </p>
+          <button type="button" class="btn btn-primary" onclick="startRandomizedQuiz()">Kerjakan Ulang (Soal Acak Baru)</button>
+        </div>
+      `;
+      showToast('Nilai ' + score + ' untuk ' + studentName + ' masuk ke Buku Nilai!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncKepalaMadrasah();
+      refreshAllQRCodes();
+      syncClassSelectors();
+      renderAttendanceTable();
+      renderGradebookTable();
+      renderMaharahGradebookTable();
+      renderStudentDatabaseTable();
+      populateQuizStudents();
+    });
+  </script>
+</body>
+</html>
